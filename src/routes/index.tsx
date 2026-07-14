@@ -79,7 +79,7 @@ const PROJECTS = [
     location: "Riyadh · KSA",
     sector: "Corporate",
     result: "Concept for Saudi digital gov. authority",
-    img: "/__l5e/assets-v1/d9a0bb31-38d7-4c67-98d1-aef0befd0af4/1-tech-building-1-a0f862.jpg",
+    img: "https://yr-d.com/wp-content/uploads/2024/03/1-tech-building-1.jpg",
     col: 1,
   },
   {
@@ -101,7 +101,7 @@ const PROJECTS = [
     location: "New Cairo",
     sector: "Corporate",
     result: "Turnkey office for Masria for Cards",
-    img: "/__l5e/assets-v1/353f67ce-757a-4e93-ada5-651cbd6b4d78/3-MDP-df86fc.avif",
+    img: "https://yr-d.com/wp-content/uploads/2025/03/3-MDP.avif",
     col: 0,
   },
   {
@@ -112,7 +112,7 @@ const PROJECTS = [
     location: "New Cairo",
     sector: "Corporate",
     result: "HQ delivered for El Helow Group",
-    img: "/__l5e/assets-v1/c7d2430b-7a28-45b4-a9fc-99439979f3c5/2-ELHELOW-OFFICE-23fcb3.avif",
+    img: "https://yr-d.com/wp-content/uploads/2025/03/2-ELHELOW-OFFICE.avif",
     col: 1,
   },
   {
@@ -123,7 +123,7 @@ const PROJECTS = [
     location: "6 October",
     sector: "Corporate",
     result: "Single-source responsibility across trades",
-    img: "/__l5e/assets-v1/47bdc40c-93a9-40a9-a4c4-ccab6abc2c26/4-ELSWEDY-c5a311.avif",
+    img: "https://yr-d.com/wp-content/uploads/2025/03/4-ELSWEDY.avif",
     col: 2,
   },
   {
@@ -134,7 +134,7 @@ const PROJECTS = [
     location: "New Cairo",
     sector: "Corporate",
     result: "Compact office, fast turnaround",
-    img: "/__l5e/assets-v1/8926ce13-d2ef-4bc6-98fe-ef6c50d22636/5-CCC-1708a5.avif",
+    img: "https://yr-d.com/wp-content/uploads/2025/03/5-CCC.avif",
     col: 0,
   },
   {
@@ -178,7 +178,7 @@ const PROJECTS = [
     location: "90 Mall · New Cairo",
     sector: "Commercial",
     result: "Boutique retail fit-out for Oro Egypt",
-    img: "/__l5e/assets-v1/86c6bf73-888e-476b-8b8c-e5ea54c744b0/9-MISS-L-d68ce9.avif",
+    img: "https://yr-d.com/wp-content/uploads/2025/03/9-MISS-L.avif",
     col: 1,
   },
   {
@@ -200,7 +200,7 @@ const PROJECTS = [
     location: "Zayed City",
     sector: "Residential",
     result: "Under construction",
-    img: "/__l5e/assets-v1/c52e363c-ac0f-4f97-95b8-fd7538f030f3/13-lakewest--17547c.avif",
+    img: "https://yr-d.com/wp-content/uploads/2025/03/13-lakewest-.avif",
     col: 0,
   },
   {
@@ -211,7 +211,7 @@ const PROJECTS = [
     location: "6 October",
     sector: "Residential",
     result: "Under construction",
-    img: "/__l5e/assets-v1/d2613ec5-7964-439f-b256-3b8de8c3ed1d/14-joulz-c53c20.avif",
+    img: "https://yr-d.com/wp-content/uploads/2025/03/14-joulz.avif",
     col: 1,
   },
   {
@@ -222,7 +222,7 @@ const PROJECTS = [
     location: "El Maadi · Cairo",
     sector: "Residential",
     result: "Under construction",
-    img: "/__l5e/assets-v1/67af2dc2-cfa1-4cd8-890c-7801023c6311/15-ELMAADI-f38a50.avif",
+    img: "https://yr-d.com/wp-content/uploads/2025/03/15-ELMAADI.avif",
     col: 2,
   },
 ];
@@ -231,19 +231,19 @@ const CLIENTS: { name: string; logo: string }[] = [
   { name: "Raya", logo: rayaAsset.url },
   { name: "L'azurde", logo: lazurdeBrandAsset.url },
   { name: "LG", logo: lgAsset.url },
-  { name: "Airliquide", logo: "/__l5e/assets-v1/973084f1-0d0f-4e5e-83bb-ee9364cb46a7/1-1-1-3e7711.avif" },
-  { name: "Anasia", logo: "/__l5e/assets-v1/3325a7e1-3671-4549-a0ec-29a3aeb8d562/2-1-1-b591a8.avif" },
-  { name: "Elsewedy", logo: "/__l5e/assets-v1/ac1ff8d8-d4d3-42a0-845e-1076271c615a/3-1-1-20f8e7.avif" },
-  { name: "Homzmart", logo: "/__l5e/assets-v1/3913648f-b062-4518-a03e-10e006f6318b/4-1-1-8a6c5a.avif" },
-  { name: "CCC", logo: "/__l5e/assets-v1/a40c60ac-3295-4752-8ebc-6162d5b9709e/5-1-1-8d8827.avif" },
-  { name: "Masria", logo: "/__l5e/assets-v1/4dfc38c0-6afc-4e3b-983d-701d07ba93ef/6-1-1-14debe.avif" },
-  { name: "El Helow", logo: "/__l5e/assets-v1/fb9955de-fa80-4164-95ea-f6d38752c9e7/7-1-1-fa4093.avif" },
-  { name: "Oro Egypt", logo: "/__l5e/assets-v1/4407a43e-2d1f-4185-8af5-429189311513/8-1-1-3e75bc.avif" },
-  { name: "Miss L", logo: "/__l5e/assets-v1/eb3d876e-6de5-4ada-9fff-cd7498c285d0/9-1-1-5f0926.avif" },
-  { name: "Via", logo: "/__l5e/assets-v1/747585ee-4e1e-4f80-a45c-6c1b562c8af9/VIA_-1-0de250.avif" },
-  { name: "Client 11", logo: "/__l5e/assets-v1/0310646a-724a-4c42-9914-8bca5695e4fc/10-1-1-03fa83.avif" },
-  { name: "Client 12", logo: "/__l5e/assets-v1/bda59c94-2e20-4e4b-bd6c-e287a03a495e/11-1-1-80dc31.avif" },
-  { name: "Client 13", logo: "/__l5e/assets-v1/da03ebbe-cae9-4813-9c67-cae0fe7027e7/12-1-1-ca2a55.avif" },
+  { name: "Airliquide", logo: "https://yr-d.com/wp-content/uploads/2022/12/1-1-1.avif" },
+  { name: "Anasia", logo: "https://yr-d.com/wp-content/uploads/2022/12/2-1-1.avif" },
+  { name: "Elsewedy", logo: "https://yr-d.com/wp-content/uploads/2022/12/3-1-1.avif" },
+  { name: "Homzmart", logo: "https://yr-d.com/wp-content/uploads/2022/12/4-1-1.avif" },
+  { name: "CCC", logo: "https://yr-d.com/wp-content/uploads/2022/12/5-1-1.avif" },
+  { name: "Masria", logo: "https://yr-d.com/wp-content/uploads/2022/12/6-1-1.avif" },
+  { name: "El Helow", logo: "https://yr-d.com/wp-content/uploads/2022/12/7-1-1.avif" },
+  { name: "Oro Egypt", logo: "https://yr-d.com/wp-content/uploads/2022/12/8-1-1.avif" },
+  { name: "Miss L", logo: "https://yr-d.com/wp-content/uploads/2022/12/9-1-1.avif" },
+  { name: "Via", logo: "https://yr-d.com/wp-content/uploads/2022/12/VIA_-1.avif" },
+  { name: "Client 11", logo: "https://yr-d.com/wp-content/uploads/2022/12/10-1-1.avif" },
+  { name: "Client 12", logo: "https://yr-d.com/wp-content/uploads/2022/12/11-1-1.avif" },
+  { name: "Client 13", logo: "https://yr-d.com/wp-content/uploads/2022/12/12-1-1.avif" },
 ];
 
 const SERVICES = [

@@ -58,9 +58,9 @@ export const PROJECTS: Project[] = [
     description:
       "Continuing our long-running work with ORO Egypt to roll out L'AZURDE's new store concept, YRD designed the Madinaty branch around modernity and restraint — a simple ceiling washed with indirect light, quiet wall claddings that carry the display units, marble and natural-wood floors, all in light beige with matt-gold stripes so the gold and diamond pieces read clearly for the customer.",
     images: [
-      "/__l5e/assets-v1/5142a552-195f-4048-9b0f-5f2710db1f26/1-LAZURDE-MADINTY-1-e1fdcc.avif",
-      "/__l5e/assets-v1/fb3e0e80-c8a1-4354-aaff-189bf0c6044c/1-LAZURDE-MADINTY-2-3afaa1.avif",
-      "/__l5e/assets-v1/3515602c-d4e9-4b1d-ac99-53e4a9a73403/1-LAZURDE-MADINTY-3-9e0552.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/1-LAZURDE-MADINTY-1.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/1-LAZURDE-MADINTY-2.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/1-LAZURDE-MADINTY-3.avif",
     ],
   },
   {
@@ -74,8 +74,8 @@ export const PROJECTS: Project[] = [
     description:
       "Across LG's Egypt store chain, the objective was to preserve product categorisation and the brand concept in every detail. The storefronts open fully onto the mall façade — no glass wall — to pull customers in. A continuous customer path lets every category be seen with no dead ends. The finishes hold to the brand manual: grey and red back-painted glass at the front, glossy porcelain floors, HPL tiles in the waiting area, white/beige walls with gold stripes, backlit section markers and a white ceiling with wooden strips.",
     images: [
-      "/__l5e/assets-v1/4a2298b2-d3eb-4b7d-9718-5c3133e6024a/2-LG-1-ec55ca.avif",
-      "/__l5e/assets-v1/610befb1-23c6-46e3-afd5-0c64311459e5/2-LG-2-8642cd.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/2-LG-1.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/2-LG-2.avif",
     ],
   },
   {
@@ -89,9 +89,9 @@ export const PROJECTS: Project[] = [
     description:
       "A modern, youthful voice for a store aimed at younger women. Simple materials on floors, walls and ceilings are offset by bespoke display units on the walls and inside the space. Pistachio green pairs with white marble to lift the merchandise; sections of the façade and interior claddings are painted-wood, interlaced with curved indirect-light lines to keep the feminine, free-spirit posture.",
     images: [
-      "/__l5e/assets-v1/c0189dae-9218-413c-b829-a0fb0e78687f/3-MISS-L-1-3cb47d.avif",
-      "/__l5e/assets-v1/839c608c-04d6-457e-afb8-5183cb5c5077/3-MISS-L-2-2a951b.avif",
-      "/__l5e/assets-v1/930486ee-5193-4272-80a5-d4714a4f588b/3-MISS-L-3-040a20.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/3-MISS-L-1.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/3-MISS-L-2.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/3-MISS-L-3.avif",
     ],
   },
   {
@@ -105,10 +105,10 @@ export const PROJECTS: Project[] = [
     description:
       "The second store in the L'AZURDE new-concept rollout for CFC Mall — same design vocabulary as Madinaty, executed at a slightly different plate. Simple ceiling with indirect light, wall claddings that host the display units, marble and natural-wood floors in light beige with matt-gold accents to keep every gold and diamond piece legible on the shelf.",
     images: [
-      "/__l5e/assets-v1/efa4b8a1-5292-4805-980a-b4d6808ecab8/4-lazurde-cfc-1-scaled-a0199e.webp",
-      "/__l5e/assets-v1/d6cf136d-ee2d-40a2-a5f3-52bcacb1d3f6/4-lazurde-cfc-2-scaled-9fc339.webp",
-      "/__l5e/assets-v1/017db6c1-67ea-48b8-ab86-69e6128b3d82/4-lazurde-cfc-3-scaled-b369d8.webp",
-      "/__l5e/assets-v1/8f636a0f-284a-46b7-8d39-e1e408ced949/4-lazurde-cfc-4-scaled-fb3687.webp",
+      "https://yr-d.com/wp-content/uploads/2025/03/4-lazurde-cfc-1-scaled.webp",
+      "https://yr-d.com/wp-content/uploads/2025/03/4-lazurde-cfc-2-scaled.webp",
+      "https://yr-d.com/wp-content/uploads/2025/03/4-lazurde-cfc-3-scaled.webp",
+      "https://yr-d.com/wp-content/uploads/2025/03/4-lazurde-cfc-4-scaled.webp",
     ],
   },
   {
@@ -122,13 +122,13 @@ export const PROJECTS: Project[] = [
     description:
       "A 1,000 m², two-floor office-furniture showroom designed as a new shopping experience — each furniture family group set in its own zone for effortless browsing. The atmosphere reads light: matt marble tile floors, gypsum-board false ceilings with wooden stripes, and suspended lighting tuned to let the owners rotate the display over the seasons.",
     images: [
-      "/__l5e/assets-v1/edf2a007-c9e8-4386-b121-0c6d612bdbfe/4-ELHELOW-SHOWROOM-1-26925a.avif",
-      "/__l5e/assets-v1/9be5f652-1655-4214-820d-42a1de64a085/4-ELHELOW-SHOWROOM-2-b51eb5.avif",
-      "/__l5e/assets-v1/d133ecba-a82a-459d-b59b-c55b8ea72be7/4-ELHELOW-SHOWROOM-3-7f54ad.avif",
-      "/__l5e/assets-v1/a392a59d-416b-4159-99fb-ceb81b515e2d/4-ELHELOW-SHOWROOM-4-0d3d17.avif",
-      "/__l5e/assets-v1/407c617e-4384-49c1-a3c4-ea6a1dccac17/4-ELHELOW-SHOWROOM-5-86de0e.avif",
-      "/__l5e/assets-v1/55432ecc-d3aa-403d-a183-274c68ebcc2c/4-ELHELOW-SHOWROOM-6-9f09eb.avif",
-      "/__l5e/assets-v1/2cfe6641-2b51-47d5-af2a-906bc9f9080d/4-ELHELOW-SHOWROOM-7-d394c5.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/4-ELHELOW-SHOWROOM-1.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/4-ELHELOW-SHOWROOM-2.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/4-ELHELOW-SHOWROOM-3.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/4-ELHELOW-SHOWROOM-4.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/4-ELHELOW-SHOWROOM-5.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/4-ELHELOW-SHOWROOM-6.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/4-ELHELOW-SHOWROOM-7.avif",
     ],
   },
   {
@@ -142,8 +142,8 @@ export const PROJECTS: Project[] = [
     description:
       "YRD's tender entry for renewing the VIP lounge at Naples International. Given Italy's outsized contribution to the art world, the scheme is unapologetically artistic in its lines, materials, furniture and lighting — and reserves a dedicated zone for promoting local artists and young fashion designers via interactive art tech and multi-format displays. Diagonal lines in walls, floors, partitions and furniture align with the existing diagonal façade, and a stripped-back relaxation area is finished with art wallpapers and short partitions for passenger privacy.",
     images: [
-      "/__l5e/assets-v1/b7b74262-ad8c-4a93-b94a-7d340e82badd/5-Naples-1-f9084a.avif",
-      "/__l5e/assets-v1/9559991e-871a-4893-b332-4e5529ac5f64/5-Naples-2-d9cc96.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/5-Naples-1.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/5-Naples-2.avif",
     ],
   },
   {
@@ -157,8 +157,8 @@ export const PROJECTS: Project[] = [
     description:
       "An uncompromisingly modern lounge — the design register reads through the wall, ceiling and furniture lines. Warm, harmonising colours anchor the furniture selection; several pieces were designed bespoke to sit inside the lounge's style. A children's corner is kept open for easy supervision and family interaction. Matt porcelain floors, restrained matt wood, and white/grey walls with indirect lighting keep the atmosphere quiet, with relaxation zones located at the tail of the plan away from the traffic.",
     images: [
-      "/__l5e/assets-v1/d6d8bee1-2c18-4821-b4de-ffb0a13b2a19/6-Helsinki-1-94823e.avif",
-      "/__l5e/assets-v1/d0e86590-74ba-4d7b-adbf-f500dbdde0e8/6-Helsinki-2-8980fb.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/6-Helsinki-1.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/6-Helsinki-2.avif",
     ],
   },
   {
@@ -172,8 +172,8 @@ export const PROJECTS: Project[] = [
     description:
       "A seasonal summer booth for the Miss L gold brand at Marassi. Engineered around an easy, modular build so it can be disassembled and re-erected over multiple seasons. The interior keeps the same identity as the permanent Miss L stores — same materials, same lighting family — with a compact set of display units engineered to carry as many products as possible without cramping the customer path.",
     images: [
-      "/__l5e/assets-v1/d2e418ca-9a3c-4c65-895a-bdaa4661989a/8-MISS-L-KIOSK-MARASI-1-b29075.avif",
-      "/__l5e/assets-v1/231d5179-0781-4d36-9c8a-72f4fcfb1ba5/8-MISS-L-KIOSK-MARASI-2-51c6db.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/8-MISS-L-KIOSK-MARASI-1.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/8-MISS-L-KIOSK-MARASI-2.avif",
     ],
   },
   {
@@ -187,8 +187,8 @@ export const PROJECTS: Project[] = [
     description:
       "A landmark, large-footprint VIP lounge in the UAE's newest airport. The challenge: realise a level of luxury that meets every passenger need and honours Emirati culture, while holding to the UAE's sustainability agenda. The plan is broken into reception, multiple waiting areas, indoor restaurants, a bar, a businessmen service zone, meeting rooms, multi-purpose halls, and children's rooms with VR games — plus a spa with its own external entrance so guests can access it without crossing the lounge. Free-form design lines, beige-and-brown palette, wooden claddings, imported marble, indirect lighting and planting frame a luxury reading of Emirati heritage in a modern voice.",
     images: [
-      "/__l5e/assets-v1/c4fc3339-e60a-4fff-867b-0b7bd5e2693a/11-UAE1-9fb8d3.avif",
-      "/__l5e/assets-v1/b0ec3827-57cb-4e65-b64d-6ee057b3f88b/11-UAE2-fde68e.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/11-UAE1.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/11-UAE2.avif",
     ],
   },
   {
@@ -202,8 +202,8 @@ export const PROJECTS: Project[] = [
     description:
       "A full renovation of the VIP lounge at Mohammed V International — from a dated baseline to a modern, brand-forward space that still nods to Moroccan heritage without over-designing the reference. Moroccan tiles land on portions of the floor; wooden partitions carry Moroccan formation motifs on the walls. Wood and marble mate to add majesty, and the furnishings were sourced from major European manufacturers to match the intended weight of the design.",
     images: [
-      "/__l5e/assets-v1/2d67b6d2-48d0-4272-a9db-1de4fc5131fe/12-casa1-c3fad9.avif",
-      "/__l5e/assets-v1/148e4be6-7468-4998-bed1-793818fe4e43/12-casa2-22455d.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/12-casa1.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/12-casa2.avif",
     ],
   },
   {
@@ -217,9 +217,9 @@ export const PROJECTS: Project[] = [
     description:
       "Egypt's first charity shop, designed as a contemporary, inviting retail space. Warm-wood tones meet crisp white panels; the walls layer sleek panelling with recessed, backlit wooden shelving to lift the merchandise. Vertical greenery adds a fresh, eco-forward note. The ceiling holds a modern industrial line — black structural elements, concealed lighting and spotlights — for a balanced, elegant retail read that still carries the foundation's ethos.",
     images: [
-      "/__l5e/assets-v1/71940507-fd3f-43ef-90d4-84a7e79dfb67/11-mersal-1-671fa2.webp",
-      "/__l5e/assets-v1/127e526e-73b3-4775-8cf5-2ff1f7872ad1/11-mersal-2-d9c73b.webp",
-      "/__l5e/assets-v1/9d45f9e5-7b61-45f7-9cfb-02b2d49f20c6/11-mersal-3-a808d5.webp",
+      "https://yr-d.com/wp-content/uploads/2025/03/11-mersal-1.webp",
+      "https://yr-d.com/wp-content/uploads/2025/03/11-mersal-2.webp",
+      "https://yr-d.com/wp-content/uploads/2025/03/11-mersal-3.webp",
     ],
   },
   {
@@ -233,8 +233,8 @@ export const PROJECTS: Project[] = [
     description:
       "A long-façade, narrow-plate departure lounge — planned as a single open interior indirectly zoned by stand-out businessmen service units. Two entrances on either side reinforce the open-plan reading. Individual zones inside the plate get short wooden beams and screens for privacy, alongside a signature fixed leather-clad wall seat that runs the lounge's length. A long, slanted wooden bar mirrors the room's proportions; blue and apple-green upholstery lifts the space against white marble floors.",
     images: [
-      "/__l5e/assets-v1/7ad063f8-d9d5-42f7-b597-6a4ac8e569cc/14-Rabat-Departure-3-85fde8.avif",
-      "/__l5e/assets-v1/064e8cae-784f-4356-9e10-71bb5b35a7dd/14-Rabat-Departure-4-3fc264.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/14-Rabat-Departure-3.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/14-Rabat-Departure-4.avif",
     ],
   },
   {
@@ -248,9 +248,9 @@ export const PROJECTS: Project[] = [
     description:
       "The VIP lounge at Marrakech's newest terminal packs every waiting-passenger need into one plan. Individual seats sit against the glass front behind short wooden partitions for privacy. In the middle of the lounge, wooden-strip 'balls' echo the airport's architectural balls — each pod dressed as a private group or family seat. On one side, a run of meeting capsules and business-service stations. In the last corner, toilets with showers, bar, buffet, dining, a luxury smoking room and prayer rooms for both genders. Special chair models were imported specifically from Germany.",
     images: [
-      "/__l5e/assets-v1/096175df-50be-4e94-957c-c824ffac351a/15-Marrakech1-572670.avif",
-      "/__l5e/assets-v1/2d193e80-01ca-4829-9a84-18eb7fc69fe1/15-Marrakech2-feae69.avif",
-      "/__l5e/assets-v1/353f2c9c-a88f-43cf-b044-7d2e993bdc75/15-Marrakech3-b48518.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/15-Marrakech1.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/15-Marrakech2.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/15-Marrakech3.avif",
     ],
   },
   {
@@ -264,8 +264,8 @@ export const PROJECTS: Project[] = [
     description:
       "A long-façade lounge wedged between two direct competitors — the design brief pivots on visibility. The full façade is glazed, with the entry zone deliberately door-less to pull passengers in; a large bar and a live cooking station drive the middle of the lounge to the same end, capped with a bespoke lighting piece for attention. Circular columns are treated with wood, artificial grass and a Corian suspended counter to double as dining and businessmen service centres. Built-in seating saves space while giving the waiting areas variety, and the smoking room is treated as an attraction with a glass interface.",
     images: [
-      "/__l5e/assets-v1/6472fc84-404f-443a-832e-9d12647b85f8/16-Cairo1-43438c.avif",
-      "/__l5e/assets-v1/bf9d49a8-ce58-4cf0-bf7f-6b59ad60bef9/16-Cairo2-0a8d84.jpg",
+      "https://yr-d.com/wp-content/uploads/2022/12/16-Cairo1.avif",
+      "https://yr-d.com/wp-content/uploads/2024/03/16-Cairo2.jpg",
     ],
   },
   {
@@ -279,8 +279,8 @@ export const PROJECTS: Project[] = [
     description:
       "The Kilimanjaro VIP lounge sits opposite the mountains and their landscape — an emotional anchor for its passengers. The palette and atmosphere are pulled straight from the mountains and surrounding nature; wood carries through partitions and furniture, and planting throughout the lounge references the local gardens and forests. The base constraint was preserving the existing wooden floor and ceiling, so colourful oval gypsum-board forms are layered onto the walls and ceiling of one open zone to break up the wood mass and pick up the mood of the interior planting.",
     images: [
-      "/__l5e/assets-v1/83a26e6c-02d3-4cb0-93fe-a097d933f7b0/17-Tanzania-1-e6b7db.avif",
-      "/__l5e/assets-v1/3a312295-0575-4d6f-835d-24733e355cf0/17-Tanzania-2-2e9695.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/17-Tanzania-1.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/17-Tanzania-2.avif",
     ],
   },
 ];

@@ -55,11 +55,11 @@ export const PROJECTS: Project[] = [
     description:
       "Overlooking the golf area in Madinaty, this house was tuned to the family's multiple needs while expressing a modern language of luxury. Marble and wood carry through as the two natural materials; the theme is calm, built on layered shades of beige across paints, marble and wood. Indirect lighting anchors the mood — soft, generous, comfortable — and the furniture is chosen for the ease of the people using it, not just for the room.",
     images: [
-      "/__l5e/assets-v1/863cd0b7-e777-43bb-bb5f-f2ed521c9777/1-madinaty-4055-8341a8.jpg",
-      "/__l5e/assets-v1/59526632-cfe6-4a68-a4e9-bfe6e77cf445/1-madinaty-4051-5a2ce1.jpg",
-      "/__l5e/assets-v1/9fd032de-ca02-42fb-9a04-b96fb1ab0f0e/1-madinaty-4052-d463ac.jpg",
-      "/__l5e/assets-v1/2c6be381-0109-40e1-8c6d-157cf56f04c1/1-madinaty-4053-7627cc.jpg",
-      "/__l5e/assets-v1/98067640-adca-482b-bc8b-f47ac702ac97/1-madinaty-4054-7b855d.jpg",
+      "https://yr-d.com/wp-content/uploads/2024/03/1-madinaty-4055.jpg",
+      "https://yr-d.com/wp-content/uploads/2024/03/1-madinaty-4051.jpg",
+      "https://yr-d.com/wp-content/uploads/2024/03/1-madinaty-4052.jpg",
+      "https://yr-d.com/wp-content/uploads/2024/03/1-madinaty-4053.jpg",
+      "https://yr-d.com/wp-content/uploads/2024/03/1-madinaty-4054.jpg",
     ],
   },
   {
@@ -73,11 +73,11 @@ export const PROJECTS: Project[] = [
     description:
       "Straight lines, marble and wood on walls and floors bring modernity and quiet luxury to this home. The ground floor is planned as a generous reception with wide openings onto the garden; indirect lighting on ceilings and walls softens the volume. Bedrooms, living rooms and bathrooms carry the same design DNA to preserve one continuous language across the whole house.",
     images: [
-      "/__l5e/assets-v1/9cbd9f7a-37cb-4998-9c06-25544a5cceb8/2-joulz-4-13ee32.jpg",
-      "/__l5e/assets-v1/621aa086-1ed0-41f0-b8a6-68dd61d6227f/2-joulz-5-6473aa.jpg",
-      "/__l5e/assets-v1/381b73f5-6f4c-4a39-8795-7bffe44fcaa4/2-joulz-1-f7e115.jpg",
-      "/__l5e/assets-v1/c775eb98-832a-414c-820c-ef1c568720eb/2-joulz-2-a8b3a2.jpg",
-      "/__l5e/assets-v1/52219239-3054-40c8-84e2-5a7120171cf8/2-joulz-3-b20830.jpg",
+      "https://yr-d.com/wp-content/uploads/2024/03/2-joulz-4.jpg",
+      "https://yr-d.com/wp-content/uploads/2024/03/2-joulz-5.jpg",
+      "https://yr-d.com/wp-content/uploads/2024/03/2-joulz-1.jpg",
+      "https://yr-d.com/wp-content/uploads/2024/03/2-joulz-2.jpg",
+      "https://yr-d.com/wp-content/uploads/2024/03/2-joulz-3.jpg",
     ],
   },
   {
@@ -91,12 +91,12 @@ export const PROJECTS: Project[] = [
     description:
       "The architecture puts a triple-height patio at the centre of the house — the interior design amplifies that with one continuous design unit across three floors. The ground floor opens fully onto the middle void (glazed from above) with kitchen, living and dining wrapping around it; the main staircase sits opposite. The palette moves through greys from light to dark per the client's taste, held together with straight lines and simple furniture detailing.",
     images: [
-      "/__l5e/assets-v1/2ecc08c8-a3b9-405e-a1d4-5f51ee45d9d6/3-lakewest-5-d3106e.jpg",
-      "/__l5e/assets-v1/ef6f1bbf-ce61-4d2b-bda9-7cdf2194e76a/3-lakewest-6-2c0f7b.jpg",
-      "/__l5e/assets-v1/df6b3493-4912-4851-bfa8-98578153b462/3-lakewest-1-27ca5a.jpg",
-      "/__l5e/assets-v1/ee6568d7-a9b3-43df-b19e-3064c1fe28a1/3-lakewest-2-b6df13.jpg",
-      "/__l5e/assets-v1/ff5f7e31-4f2c-40aa-a38f-9ec15210d564/3-lakewest-3-1a8b0e.jpg",
-      "/__l5e/assets-v1/77b1e0bc-dcd5-40e3-8844-89e74216bbf0/3-lakewest-4-400485.jpg",
+      "https://yr-d.com/wp-content/uploads/2024/03/3-lakewest-5.jpg",
+      "https://yr-d.com/wp-content/uploads/2024/03/3-lakewest-6.jpg",
+      "https://yr-d.com/wp-content/uploads/2024/03/3-lakewest-1.jpg",
+      "https://yr-d.com/wp-content/uploads/2024/03/3-lakewest-2.jpg",
+      "https://yr-d.com/wp-content/uploads/2024/03/3-lakewest-3.jpg",
+      "https://yr-d.com/wp-content/uploads/2024/03/3-lakewest-4.jpg",
     ],
   },
   {
@@ -110,11 +110,11 @@ export const PROJECTS: Project[] = [
     description:
       "A small footprint carrying many elegant details, tuned around the harmony of materials, colours and finishes. Floors run in just two marbles — white and grey — with light golden wood balanced by darker greys. Lighting units in black and gold act as jewellery. Openings are pulled toward the garden so most of the internal spaces enjoy the view, while indirect lighting on ceilings and walls lifts the calm.",
     images: [
-      "/__l5e/assets-v1/f1f0fef0-67b7-4b0a-bc49-c060cde41e68/5-tarek-3-02ada0.webp",
-      "/__l5e/assets-v1/ab172fad-406c-4d59-94a3-b14895d9f70b/5-tarek-4-113c2c.webp",
-      "/__l5e/assets-v1/22a7d23e-3f19-4d03-9262-99cd5763bccf/5-tarek-5-a2b70a.webp",
-      "/__l5e/assets-v1/f0f33f14-bceb-45eb-8183-3f0763106ed2/5-tarek-1-0362fc.webp",
-      "/__l5e/assets-v1/f022c99b-7b89-4b11-8829-8ba16f4f61de/5-tarek-2-scaled-e98fc7.webp",
+      "https://yr-d.com/wp-content/uploads/2025/03/5-tarek-3.webp",
+      "https://yr-d.com/wp-content/uploads/2025/03/5-tarek-4.webp",
+      "https://yr-d.com/wp-content/uploads/2025/03/5-tarek-5.webp",
+      "https://yr-d.com/wp-content/uploads/2025/03/5-tarek-1.webp",
+      "https://yr-d.com/wp-content/uploads/2025/03/5-tarek-2-scaled.webp",
     ],
   },
   {
@@ -128,11 +128,11 @@ export const PROJECTS: Project[] = [
     description:
       "A seamless fusion of contemporary sophistication and timeless classical charm. The reception is anchored by creamy-toned armchairs; marble, wood and velvet with layered lighting deliver warmth and refinement. The living room's chevron-patterned TV wall meets a sleek fireplace and shelves lit to perfection, while the master bedroom is centred on a plush upholstered bed against a curved panel wall with integrated warm lighting — a quiet sanctuary at the end of the plan.",
     images: [
-      "/__l5e/assets-v1/57f731fd-2d21-4a23-843f-db36a2a0ef08/2-Up-Town-Apartment-6-37f428.avif",
-      "/__l5e/assets-v1/4c32fe68-b821-4e07-a2ca-a5e22d14a16b/2-Up-Town-Apartment-1-d5a373.avif",
-      "/__l5e/assets-v1/51eb2715-ae42-4197-8d12-79dee323076e/2-Up-Town-Apartment-3-f919d4.avif",
-      "/__l5e/assets-v1/6cb33b4a-e9dd-4463-8b2a-9cd089cd9c53/2-Up-Town-Apartment-4-aa9779.avif",
-      "/__l5e/assets-v1/2b5cd530-76c6-47e8-905d-69b47ca97f0f/2-Up-Town-Apartment-5-0d4040.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/2-Up-Town-Apartment-6.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/2-Up-Town-Apartment-1.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/2-Up-Town-Apartment-3.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/2-Up-Town-Apartment-4.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/2-Up-Town-Apartment-5.avif",
     ],
   },
   {
@@ -146,9 +146,9 @@ export const PROJECTS: Project[] = [
     description:
       "The Uptown house arrived fully finished with furniture already supplied for another home — the design problem was compatibility, not blank-slate creativity. YRD reworked the plan to reconcile the existing shell, the pre-supplied furniture and the client's new needs — opening the kitchen to the reception, redesigning master bedroom, living and bathrooms, and swapping selected finishes to serve the furniture. Wood, marble and grey paints under indirect lighting close the picture with a calm, luxurious atmosphere.",
     images: [
-      "/__l5e/assets-v1/4a4b7378-32e0-493d-ac32-9ef389d444fe/9-East-town-3--331d27.jpg",
-      "/__l5e/assets-v1/bdcb5fd6-47b1-4d87-8578-eaf6c3ec9c80/5-East-town-2-af958b.avif",
-      "/__l5e/assets-v1/b8b7cee5-7fe4-43f4-a84e-042e11cb4a47/5-East-town-1-2399ba.avif",
+      "https://yr-d.com/wp-content/uploads/2024/03/9-East-town-3-.jpg",
+      "https://yr-d.com/wp-content/uploads/2022/12/5-East-town-2.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/5-East-town-1.avif",
     ],
   },
   {
@@ -162,9 +162,9 @@ export const PROJECTS: Project[] = [
     description:
       "The original ground floor wasted a large plate on a single guest salon and dining area, so YRD demolished the internal walls and rebuilt the plan around a reception with three distinct guest salons, an open dining room and a large open kitchen linked to a drinks bar. Modernity and simplicity carry through — grey on walls and floors, walnut veneer accents and the client's signature apple-green. Landscape completes it: a swimming pool with wooden deck, a winter sitting area, a TV pergola and a barbecue corner, with all rooms reoriented to enjoy the view.",
     images: [
-      "/__l5e/assets-v1/a3b31192-7351-4ea5-b982-ff936a07854c/7-Madinaty-Villa-3-becfd2.avif",
-      "/__l5e/assets-v1/cff294d1-1e9f-49e0-8faf-7946cc0ba0a8/7-Madinaty-Villa-1-8995ad.avif",
-      "/__l5e/assets-v1/0ad6ce06-bba3-4ad6-af0b-4a666aa85c99/7-Madinaty-Villa-2-683aa9.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/7-Madinaty-Villa-3.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/7-Madinaty-Villa-1.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/7-Madinaty-Villa-2.avif",
     ],
   },
   {
@@ -178,8 +178,8 @@ export const PROJECTS: Project[] = [
     description:
       "The client asked for a modern, elegant and radically simple home. The kitchen was expanded by absorbing the nanny's room and clipping part of the oversized guest bathroom. The palette is white and grey — in paints, marble floors, walls and selected wood cladding — with gold accents on furnishings, lighting and accessories for a lift toward luxury. A bespoke wood library doubles as a divider between reception and guest toilet, and cashmere tones are dropped into the furnishings as a signature colour for the client.",
     images: [
-      "/__l5e/assets-v1/3b1fef26-b829-46a4-b380-c429e3b846a6/6-Zayed-Villa-1-3db3b3.avif",
-      "/__l5e/assets-v1/f4f0c2c9-82df-43e3-972d-46acc9d43804/6-Zayed-Villa-2-636493.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/6-Zayed-Villa-1.avif",
+      "https://yr-d.com/wp-content/uploads/2022/12/6-Zayed-Villa-2.avif",
     ],
   },
 ];

@@ -7,7 +7,7 @@ import { SITE_NAV_LEAN } from "@/lib/site-nav";
 const BASE = "https://soft-build-whisper.lovable.app";
 const PAGE_URL = `${BASE}/estimate`;
 
-const HERO_IMG = "/__l5e/assets-v1/61f2ac77-04b3-4ab1-bc3c-e6544701b54f/1-Air-Liquide-01-e531be.webp";
+const HERO_IMG = "https://yr-d.com/wp-content/uploads/2025/03/1-Air-Liquide-01.webp";
 
 /* ─── PRICING MODEL — INDICATIVE RANGES (EGP / m²) ───
    Wide ranges are intentional. Final quote issued after site survey + BOQ. */
