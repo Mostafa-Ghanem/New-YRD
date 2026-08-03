@@ -3,12 +3,13 @@ import { useState } from "react";
 import { toast } from "sonner";
 import yrdLogo from "@/assets/yrd-logo.webp.asset.json";
 import { SiteHeader } from "@/components/site-header";
-import { CompactFooter } from "@/components/site-footer";
-import { SITE_NAV_LEAN } from "@/lib/site-nav";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteShell } from "@/components/site-shell";
+import { SITE_NAV_LEAN, SITE_URL } from "@/lib/site-nav";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const BASE = "https://soft-build-whisper.lovable.app";
+const BASE = SITE_URL;
 const PAGE_URL = `${BASE}/contact`;
 
 const HERO_IMG = "https://yr-d.com/wp-content/uploads/2025/03/1-Air-Liquide-01.webp";
@@ -333,8 +334,11 @@ function SplitHero() {
                   Name
                 </span>
                 <input
+                  id="contact-name"
+                  name="name"
                   required
                   type="text"
+                  autoComplete="name"
                   value={form.name}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                   placeholder="Full name"
@@ -346,8 +350,11 @@ function SplitHero() {
                   Email
                 </span>
                 <input
+                  id="contact-email"
+                  name="email"
                   required
                   type="email"
+                  autoComplete="email"
                   value={form.email}
                   onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
                   placeholder="you@company.com"
@@ -411,6 +418,8 @@ function SplitHero() {
                 Project brief
               </span>
               <textarea
+                id="contact-message"
+                name="message"
                 rows={3}
                 value={form.message}
                 onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
@@ -554,7 +563,7 @@ function FloatingWhatsApp() {
 
 function Contact() {
   return (
-    <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
+    <SiteShell>
       <SiteHeader
         activeLabel="Contact"
         cta={{ short: "WhatsApp", long: "WhatsApp us", href: CONTACTS.whatsapp.href, external: true }}
@@ -563,8 +572,8 @@ function Contact() {
       <SplitHero />
       <DirectEmails />
       <MapBand />
-      <CompactFooter />
+      <SiteFooter tagline="contact" />
       <FloatingWhatsApp />
-    </div>
+    </SiteShell>
   );
 }

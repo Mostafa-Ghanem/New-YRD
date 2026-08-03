@@ -35,6 +35,8 @@ export const SITE_NAV: NavItem[] = [
 export const SITE_NAV_FULL: NavItem[] = SITE_NAV;
 export const SITE_NAV_LEAN: NavItem[] = SITE_NAV;
 
+export const SITE_URL = "https://new-yrd.mosstafaghanem.workers.dev";
+
 export const CONTACTS = {
   whatsapp: {
     display: "+2010 999 33371",

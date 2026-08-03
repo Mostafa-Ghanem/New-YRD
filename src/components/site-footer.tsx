@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import yrdLogo from "@/assets/yrd-logo.webp.asset.json";
 import { CONTACTS } from "@/lib/site-nav";
 
@@ -77,15 +76,7 @@ export function SiteFooter({
             Elsewhere
           </div>
           <ul className="mt-4 flex flex-col gap-2 text-[var(--ink)]">
-            <li>
-              <a href="#">Instagram ↗</a>
-            </li>
-            <li>
-              <a href="#">LinkedIn ↗</a>
-            </li>
-            <li>
-              <a href="#">Behance ↗</a>
-            </li>
+            <li>Instagram · LinkedIn · Behance</li>
           </ul>
         </div>
       </div>
@@ -95,35 +86,10 @@ export function SiteFooter({
           © {new Date().getFullYear()} YRD · Interior Design &amp; Construction
         </span>
         <span className="flex gap-6">
-          <a href="#" className="hover:text-[var(--ink)]">
-            Privacy
-          </a>
-          <a href="#" className="hover:text-[var(--ink)]">
-            Terms
-          </a>
+          <span>Privacy</span>
+          <span>Terms</span>
           <span>We think {tagline}</span>
         </span>
-      </div>
-    </footer>
-  );
-}
-
-/**
- * Compact one-line footer used on secondary pages (about, contact, estimate).
- */
-export function CompactFooter() {
-  return (
-    <footer className="border-t border-[var(--hairline)] px-5 py-10 sm:px-8 lg:px-20">
-      <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
-        <p className="font-body text-[12px] text-[var(--meta)]">
-          © {new Date().getFullYear()} YRD — Yasser Ragab Design. Cairo, Egypt.
-        </p>
-        <nav className="flex flex-wrap gap-5 font-body text-[12px] text-[var(--meta)]">
-          <Link to="/">Home</Link>
-          <Link to="/services">Services</Link>
-          <Link to="/about">About</Link>
-          <Link to="/contact">Contact</Link>
-        </nav>
       </div>
     </footer>
   );

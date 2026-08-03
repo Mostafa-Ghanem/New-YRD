@@ -470,7 +470,8 @@ function ProjectBlock({ project, index }: { project: Project; index: number }) {
               key={project.images[active]}
               src={project.images[active]}
               alt={`${project.name} — image ${active + 1}`}
-              loading="lazy"
+              loading="eager"
+              fetchPriority="high"
               className="block size-full object-cover animate-in fade-in duration-500"
             />
             <div className="pointer-events-none absolute left-4 top-4 bg-[var(--ink)] px-2 py-1 font-body text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
@@ -593,4 +594,3 @@ function CommercialPage() {
     </div>
   );
 }
-

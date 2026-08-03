@@ -1,7 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import yrdLogo from "@/assets/yrd-logo.webp.asset.json";
 import { toSlug } from "@/lib/project-slug";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { SiteShell } from "@/components/site-shell";
 
 export type Project = {
   code: string;
@@ -37,28 +39,12 @@ export function ProjectDetail({
   const catLabel = CATEGORY_LABEL[category];
 
   return (
-    <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
-      {/* Header */}
-      <header className="sticky top-0 z-40 flex h-[72px] items-center justify-between border-b border-[var(--hairline)] bg-[var(--paper)]/95 px-5 backdrop-blur sm:px-8 md:h-[80px] md:px-10 lg:h-[88px] lg:px-20">
-        <Link to="/" className="flex items-center gap-3" aria-label="YRD home">
-          <img src={yrdLogo.url} alt="YRD" className="h-9 w-auto md:h-10 lg:h-11" />
-        </Link>
-        <nav className="hidden items-center gap-5 md:flex lg:gap-10" aria-label="Primary">
-          <Link to="/corporate" className="font-body text-[13px] font-medium text-[var(--ink)] lg:text-[14px] hover:text-[var(--ink-soft)]">Corporate</Link>
-          <Link to="/commercial" className="font-body text-[13px] font-medium text-[var(--ink)] lg:text-[14px] hover:text-[var(--ink-soft)]">Commercial</Link>
-          <Link to="/residential" className="font-body text-[13px] font-medium text-[var(--ink)] lg:text-[14px] hover:text-[var(--ink-soft)]">Residential</Link>
-          <a href="/#contact" className="font-body text-[13px] font-medium text-[var(--ink)] lg:text-[14px] hover:text-[var(--ink-soft)]">Contact</a>
-        </nav>
-        <a
-          href="/#contact"
-          className="hidden md:inline-flex group relative items-center gap-2 overflow-hidden whitespace-nowrap bg-[var(--ink)] px-4 py-3 font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[var(--red)] lg:px-6"
-        >
-          <span className="hidden lg:inline">Get a quote in 2 days</span>
-          <span className="lg:hidden">Quote in 2 days</span>
-          <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
-        </a>
-      </header>
-
+    <SiteShell>
+      <SiteHeader
+        activeLabel={catLabel}
+        activeStyle="border"
+        tagline={`we think ${category}`}
+      />
       {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
@@ -102,6 +88,7 @@ export function ProjectDetail({
             key={project.images[active]}
             src={project.images[active]}
             alt={`${project.name} — interior view ${active + 1}`}
+            fetchPriority="high"
             className="block size-full object-cover animate-in fade-in duration-500"
           />
           <div className="pointer-events-none absolute left-4 top-4 bg-[var(--ink)] px-2 py-1 font-body text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
@@ -248,22 +235,7 @@ export function ProjectDetail({
         </section>
       )}
 
-      {/* Footer */}
-      <footer className="border-t border-[var(--hairline)] bg-[var(--ink)] px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-20">
-        <div className="grid [grid-template-columns:repeat(12,minmax(0,1fr))] gap-x-2 gap-y-8 sm:gap-8">
-          <div className="col-span-12 lg:col-span-7">
-            <h2 className="font-display text-[32px] font-bold leading-[1.05] tracking-[-0.02em] sm:text-[44px] lg:text-[56px]">
-              Bring us your programme.<br />
-              We&rsquo;ll send back a scoped proposal in 2 days.
-            </h2>
-          </div>
-          <div className="col-span-12 flex flex-col justify-end gap-3 lg:col-span-5">
-            <a href="/#contact" className="inline-flex items-center justify-between gap-4 bg-white px-6 py-5 font-body text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--ink)] transition-colors hover:bg-[var(--red)] hover:text-white">
-              Start a project <span aria-hidden>→</span>
-            </a>
-          </div>
-        </div>
-      </footer>
-    </div>
+      <SiteFooter tagline={category} />
+    </SiteShell>
   );
 }

@@ -9,37 +9,22 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as ServicesRouteImport } from './routes/services'
-import { Route as EstimateRouteImport } from './routes/estimate'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ResidentialIndexRouteImport } from './routes/residential.index'
-import { Route as CorporateIndexRouteImport } from './routes/corporate.index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as EstimateRouteImport } from './routes/estimate'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as CommercialIndexRouteImport } from './routes/commercial.index'
-import { Route as ResidentialSlugRouteImport } from './routes/residential.$slug'
-import { Route as CorporateSlugRouteImport } from './routes/corporate.$slug'
 import { Route as CommercialSlugRouteImport } from './routes/commercial.$slug'
+import { Route as CorporateIndexRouteImport } from './routes/corporate.index'
+import { Route as CorporateSlugRouteImport } from './routes/corporate.$slug'
+import { Route as ResidentialIndexRouteImport } from './routes/residential.index'
+import { Route as ResidentialSlugRouteImport } from './routes/residential.$slug'
 
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServicesRoute = ServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EstimateRoute = EstimateRouteImport.update({
-  id: '/estimate',
-  path: '/estimate',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -47,19 +32,24 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ResidentialIndexRoute = ResidentialIndexRouteImport.update({
-  id: '/residential/',
-  path: '/residential/',
+const EstimateRoute = EstimateRouteImport.update({
+  id: '/estimate',
+  path: '/estimate',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CorporateIndexRoute = CorporateIndexRouteImport.update({
-  id: '/corporate/',
-  path: '/corporate/',
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CommercialIndexRoute = CommercialIndexRouteImport.update({
@@ -67,9 +57,14 @@ const CommercialIndexRoute = CommercialIndexRouteImport.update({
   path: '/commercial/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ResidentialSlugRoute = ResidentialSlugRouteImport.update({
-  id: '/residential/$slug',
-  path: '/residential/$slug',
+const CommercialSlugRoute = CommercialSlugRouteImport.update({
+  id: '/commercial/$slug',
+  path: '/commercial/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CorporateIndexRoute = CorporateIndexRouteImport.update({
+  id: '/corporate/',
+  path: '/corporate/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CorporateSlugRoute = CorporateSlugRouteImport.update({
@@ -77,9 +72,14 @@ const CorporateSlugRoute = CorporateSlugRouteImport.update({
   path: '/corporate/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CommercialSlugRoute = CommercialSlugRouteImport.update({
-  id: '/commercial/$slug',
-  path: '/commercial/$slug',
+const ResidentialIndexRoute = ResidentialIndexRouteImport.update({
+  id: '/residential/',
+  path: '/residential/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResidentialSlugRoute = ResidentialSlugRouteImport.update({
+  id: '/residential/$slug',
+  path: '/residential/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -188,32 +188,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services': {
-      id: '/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/estimate': {
-      id: '/estimate'
-      path: '/estimate'
-      fullPath: '/estimate'
-      preLoaderRoute: typeof EstimateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -223,25 +202,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/residential/': {
-      id: '/residential/'
-      path: '/residential'
-      fullPath: '/residential/'
-      preLoaderRoute: typeof ResidentialIndexRouteImport
+    '/estimate': {
+      id: '/estimate'
+      path: '/estimate'
+      fullPath: '/estimate'
+      preLoaderRoute: typeof EstimateRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/corporate/': {
-      id: '/corporate/'
-      path: '/corporate'
-      fullPath: '/corporate/'
-      preLoaderRoute: typeof CorporateIndexRouteImport
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/commercial/': {
@@ -251,11 +237,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CommercialIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/residential/$slug': {
-      id: '/residential/$slug'
-      path: '/residential/$slug'
-      fullPath: '/residential/$slug'
-      preLoaderRoute: typeof ResidentialSlugRouteImport
+    '/commercial/$slug': {
+      id: '/commercial/$slug'
+      path: '/commercial/$slug'
+      fullPath: '/commercial/$slug'
+      preLoaderRoute: typeof CommercialSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/corporate/': {
+      id: '/corporate/'
+      path: '/corporate'
+      fullPath: '/corporate/'
+      preLoaderRoute: typeof CorporateIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/corporate/$slug': {
@@ -265,11 +258,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CorporateSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/commercial/$slug': {
-      id: '/commercial/$slug'
-      path: '/commercial/$slug'
-      fullPath: '/commercial/$slug'
-      preLoaderRoute: typeof CommercialSlugRouteImport
+    '/residential/': {
+      id: '/residential/'
+      path: '/residential'
+      fullPath: '/residential/'
+      preLoaderRoute: typeof ResidentialIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/residential/$slug': {
+      id: '/residential/$slug'
+      path: '/residential/$slug'
+      fullPath: '/residential/$slug'
+      preLoaderRoute: typeof ResidentialSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }

@@ -2,10 +2,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import yrdLogo from "@/assets/yrd-logo.webp.asset.json";
 import { SiteHeader } from "@/components/site-header";
-import { CompactFooter } from "@/components/site-footer";
-import { SITE_NAV_LEAN } from "@/lib/site-nav";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteShell } from "@/components/site-shell";
+import { SITE_NAV_LEAN, SITE_URL } from "@/lib/site-nav";
 
-const BASE = "https://soft-build-whisper.lovable.app";
+const BASE = SITE_URL;
 const PAGE_URL = `${BASE}/about`;
 
 /* Hero + editorial imagery pulled from yr-d.com media library */
@@ -802,7 +803,7 @@ function CTA() {
 
 function About() {
   return (
-    <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
+    <SiteShell>
       <style>{`
         @keyframes marquee {
           0% { transform: translateX(0); }
@@ -822,7 +823,7 @@ function About() {
       <Achievements />
       <WhyYRD />
       <CTA />
-      <CompactFooter />
-    </div>
+      <SiteFooter tagline="corporate" />
+    </SiteShell>
   );
 }
