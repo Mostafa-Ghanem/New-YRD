@@ -68,7 +68,7 @@ const PROJECTS = [
     location: "Sodic Town · New Cairo",
     sector: "Corporate",
     result: "Delivered on programme · client since",
-    img: "/__l5e/assets-v1/25fd5815-e7c1-4261-8e5f-786d74d393a1/airliquide.webp",
+    img: "https://soft-build-whisper.lovable.app/__l5e/assets-v1/25fd5815-e7c1-4261-8e5f-786d74d393a1/airliquide.webp",
     col: 0,
   },
   {
@@ -90,7 +90,7 @@ const PROJECTS = [
     location: "Badr City",
     sector: "Corporate",
     result: "3 repeat contracts after handover",
-    img: "/__l5e/assets-v1/449bee8a-f1bd-4114-9554-e46419bb74dd/anasia.avif",
+    img: "https://soft-build-whisper.lovable.app/__l5e/assets-v1/449bee8a-f1bd-4114-9554-e46419bb74dd/anasia.avif",
     col: 2,
   },
   {
@@ -145,7 +145,7 @@ const PROJECTS = [
     location: "Maadi Ring Road",
     sector: "Corporate",
     result: "Full fit-out in 22 weeks",
-    img: "/__l5e/assets-v1/186e0e97-cd2d-4e8f-8d57-62e905fd5177/homzmart.avif",
+    img: "https://soft-build-whisper.lovable.app/__l5e/assets-v1/186e0e97-cd2d-4e8f-8d57-62e905fd5177/homzmart.avif",
     col: 1,
   },
   {
@@ -156,7 +156,7 @@ const PROJECTS = [
     location: "Egypt · branches",
     sector: "Commercial",
     result: "Brand rollout across multiple stores",
-    img: "/__l5e/assets-v1/7eff6c85-43a8-40e7-917f-6c71315216e0/lg-stores.avif",
+    img: "https://soft-build-whisper.lovable.app/__l5e/assets-v1/7eff6c85-43a8-40e7-917f-6c71315216e0/lg-stores.avif",
     col: 2,
   },
   {
@@ -167,7 +167,7 @@ const PROJECTS = [
     location: "New Cairo",
     sector: "Commercial",
     result: "Store opened on schedule for launch",
-    img: "/__l5e/assets-v1/a5f67e42-4860-40cc-8926-de03ebaacde9/lazurde.avif",
+    img: "https://soft-build-whisper.lovable.app/__l5e/assets-v1/a5f67e42-4860-40cc-8926-de03ebaacde9/lazurde.avif",
     col: 0,
   },
   {
@@ -189,7 +189,7 @@ const PROJECTS = [
     location: "Madinaty · New Cairo",
     sector: "Residential",
     result: "Full turnkey residence delivered",
-    img: "/__l5e/assets-v1/f1804b27-d84a-49b9-892e-d8a9536dc8f2/private-madinaty.webp",
+    img: "https://soft-build-whisper.lovable.app/__l5e/assets-v1/f1804b27-d84a-49b9-892e-d8a9536dc8f2/private-madinaty.webp",
     col: 2,
   },
   {
@@ -707,7 +707,7 @@ function FeaturedCase() {
         <div className="col-span-12 md:col-span-7">
           <div className="aspect-[4/3] overflow-hidden">
             <img
-              src="/__l5e/assets-v1/25fd5815-e7c1-4261-8e5f-786d74d393a1/airliquide.webp"
+              src="https://soft-build-whisper.lovable.app/__l5e/assets-v1/25fd5815-e7c1-4261-8e5f-786d74d393a1/airliquide.webp"
               alt="Airliquide HQ interior — full view"
               loading="lazy"
               className="size-full object-cover"
