@@ -13,10 +13,10 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { MobileMenu } from "@/components/mobile-menu";
 import { StickyMobileCTA } from "@/components/sticky-mobile-cta";
-import { SITE_NAV_FULL } from "@/lib/site-nav";
+import { SITE_NAV_FULL, SITE_URL } from "@/lib/site-nav";
 
 const HOME_LCP_IMG = airliquideImg.url;
-const HOME_URL = "https://soft-build-whisper.lovable.app/";
+const HOME_URL = `${SITE_URL}/`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -1057,6 +1057,24 @@ function FaqSection() {
   );
 }
 
+function openLeadEmail(email: string, form: HTMLFormElement) {
+  const formValues = new FormData(form);
+  const body = [
+    `Email: ${email}`,
+    `Name: ${String(formValues.get("name") || "—")}`,
+    `Company: ${String(formValues.get("company") || "—")}`,
+    `Location: ${String(formValues.get("location") || "—")}`,
+    `Area: ${String(formValues.get("area") || "—")}`,
+    `Project type: ${String(formValues.get("type") || "—")}`,
+    "",
+    String(formValues.get("brief") || "(no additional notes)"),
+  ].join("\n");
+
+  window.location.href = `mailto:quote@yr-d.com?subject=${encodeURIComponent(
+    "New project brief — YRD",
+  )}&body=${encodeURIComponent(body)}`;
+}
+
 function LeadForm() {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [email, setEmail] = useState("");
@@ -1107,11 +1125,11 @@ function LeadForm() {
                 Received
               </div>
               <div className="mt-4 font-display text-[32px] font-bold leading-[1.05] tracking-[-0.02em] lg:text-[44px]">
-                Thanks — we'll reply within 2 working days.
+                Your email draft is ready.
               </div>
               <p className="mt-4 max-w-[46ch] font-body text-[14px] leading-[1.6] text-white/70">
-                In the meantime, you can download our general profile or browse recently delivered
-                projects while we prepare your proposal.
+                Your brief was prepared for quote@yr-d.com. Send the email from your mail app and
+                we'll reply within 2 working days.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <a
@@ -1132,8 +1150,12 @@ function LeadForm() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                if (step === 1) setStep(2);
-                else setStep(3);
+                if (step === 1) {
+                  setStep(2);
+                  return;
+                }
+                openLeadEmail(email, e.currentTarget);
+                setStep(3);
               }}
               className="border border-white/20 bg-white/[0.03] p-6 sm:p-8 lg:p-12"
             >
@@ -1153,8 +1175,10 @@ function LeadForm() {
                     </span>
                     <input
                       id="lead-email"
+                      name="email"
                       required
                       type="email"
+                      autoComplete="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@company.com"
@@ -1175,6 +1199,7 @@ function LeadForm() {
                 </div>
               ) : (
                 <div className="flex flex-col gap-6">
+                  <input type="hidden" name="email" value={email} />
                   <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                     {[
                       { label: "Name", type: "text", ph: "Your name", name: "name" },
@@ -1190,6 +1215,7 @@ function LeadForm() {
                           id={`f-${f.name}`}
                           name={f.name}
                           type={f.type}
+                          autoComplete={f.name === "name" ? "name" : f.name === "company" ? "organization" : "off"}
                           placeholder={f.ph}
                           className="w-full border-0 border-b border-white bg-transparent py-3 font-body text-[15px] text-white placeholder:text-white/40 focus:border-b-2 focus:border-[var(--red)] focus:outline-none"
                         />
@@ -1217,6 +1243,7 @@ function LeadForm() {
                     </span>
                     <textarea
                       id="f-brief"
+                      name="brief"
                       rows={3}
                       placeholder="Scope, timing, anything unusual"
                       className="w-full resize-none border-0 border-b border-white bg-transparent py-3 font-body text-[15px] text-white placeholder:text-white/40 focus:border-b-2 focus:border-[var(--red)] focus:outline-none"
@@ -1279,4 +1306,3 @@ function Index() {
     </div>
   );
 }
-

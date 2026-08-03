@@ -99,6 +99,22 @@
     background: var(--red);
     color: var(--paper);
   }
+
+  :where(a, button, input, textarea, select):focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @utility font-display {
@@ -117,5 +133,4 @@
   from { opacity: 0; transform: translateY(0.3em); }
   to { opacity: 1; transform: translateY(0); }
 }
-
 

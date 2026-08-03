@@ -11,10 +11,12 @@ import furnishing1 from "@/assets/furnishing-1.avif.asset.json";
 import furnishing2 from "@/assets/furnishing-2.avif.asset.json";
 import howWeWork from "@/assets/how-we-work.avif.asset.json";
 import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteShell } from "@/components/site-shell";
 import { MobileMenu } from "@/components/mobile-menu";
-import { SITE_NAV_LEAN } from "@/lib/site-nav";
+import { SITE_NAV_LEAN, SITE_URL } from "@/lib/site-nav";
 
-const BASE = "https://soft-build-whisper.lovable.app";
+const BASE = SITE_URL;
 const URL = `${BASE}/services`;
 
 const TOC = [
@@ -152,7 +154,7 @@ function ServicesPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[var(--paper)] font-body text-[var(--ink)]">
+    <SiteShell>
       <SiteHeader activeLabel="All Services" />
 
 
@@ -191,7 +193,7 @@ function ServicesPage() {
       </section>
 
       {/* Body: sticky TOC + sections */}
-      <div className="mx-auto grid max-w-[1400px] gap-10 px-6 py-16 sm:px-10 md:grid-cols-[220px_1fr] md:px-16 md:py-24 lg:gap-16 lg:px-24">
+      <div className="mx-auto grid max-w-[1360px] gap-10 px-6 py-16 sm:px-10 md:grid-cols-[220px_1fr] md:px-16 md:py-24 lg:gap-16 lg:px-24">
         {/* TOC */}
         <aside className="md:sticky md:top-[100px] md:h-fit">
           <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--meta)]">On this page</div>
@@ -398,7 +400,8 @@ function ServicesPage() {
           </section>
         </main>
       </div>
-    </div>
+      <SiteFooter tagline="services" />
+    </SiteShell>
   );
 }
 

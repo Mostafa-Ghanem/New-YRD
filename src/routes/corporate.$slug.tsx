@@ -2,8 +2,9 @@ import { createFileRoute, notFound, useRouter } from "@tanstack/react-router";
 import { PROJECTS } from "./corporate.index";
 import { toSlug } from "@/lib/project-slug";
 import { ProjectDetail } from "@/components/project-detail";
+import { SITE_URL } from "@/lib/site-nav";
 
-const BASE = "https://soft-build-whisper.lovable.app";
+const BASE = SITE_URL;
 
 export const Route = createFileRoute("/corporate/$slug")({
   loader: ({ params }) => {

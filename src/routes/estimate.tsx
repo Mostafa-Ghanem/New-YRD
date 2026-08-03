@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { SiteHeader } from "@/components/site-header";
-import { CompactFooter } from "@/components/site-footer";
-import { SITE_NAV_LEAN } from "@/lib/site-nav";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteShell } from "@/components/site-shell";
+import { SITE_NAV_LEAN, SITE_URL } from "@/lib/site-nav";
 
-const BASE = "https://soft-build-whisper.lovable.app";
+const BASE = SITE_URL;
 const PAGE_URL = `${BASE}/estimate`;
 
 const HERO_IMG = "https://yr-d.com/wp-content/uploads/2025/03/1-Air-Liquide-01.webp";
@@ -177,7 +178,7 @@ function EstimatePage() {
     setBrief((b) => ({ ...b, [k]: v }));
 
   return (
-    <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
+    <SiteShell>
       <SiteHeader
         activeLabel="Estimate"
         cta={{ short: "Contact", long: "Contact us", href: "/contact" }}
@@ -196,8 +197,8 @@ function EstimatePage() {
           onBack={() => setStep(Math.max(0, step - 1))}
         />
       )}
-      <CompactFooter />
-    </div>
+      <SiteFooter tagline="estimate" />
+    </SiteShell>
   );
 }
 
@@ -385,7 +386,10 @@ function StepArea({ value, onChange }: { value: string; onChange: (v: string) =>
             Built-up area (m²)
           </span>
           <input
+            id="project-area"
+            name="area"
             type="number"
+            autoComplete="off"
             inputMode="numeric"
             min={1}
             max={99999}
@@ -548,6 +552,8 @@ function StepContact({
           Anything specific we should know? (optional)
         </span>
         <textarea
+          id="project-notes"
+          name="notes"
           value={brief.notes}
           onChange={(e) => set("notes", e.target.value)}
           maxLength={600}
@@ -576,7 +582,10 @@ function Field({
         {label}
       </span>
       <input
+        id={label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
+        name={label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
         type={type}
+        autoComplete={type === "email" ? "email" : label.toLowerCase().includes("name") ? "name" : label.toLowerCase().includes("phone") ? "tel" : "organization"}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}

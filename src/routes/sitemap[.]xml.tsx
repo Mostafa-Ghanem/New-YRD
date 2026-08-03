@@ -4,8 +4,9 @@ import { PROJECTS as CORPORATE } from "./corporate.index";
 import { PROJECTS as COMMERCIAL } from "./commercial.index";
 import { PROJECTS as RESIDENTIAL } from "./residential.index";
 import { toSlug } from "@/lib/project-slug";
+import { SITE_URL } from "@/lib/site-nav";
 
-const BASE_URL = "https://soft-build-whisper.lovable.app";
+const BASE_URL = SITE_URL;
 
 interface SitemapEntry {
   path: string;
