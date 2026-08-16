@@ -98,6 +98,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // into every match, so a root og:image would override every leaf route's image.
       // Each leaf route sets its own og:image / twitter:image.
     ],
+    scripts: [
+      { src: "https://www.googletagmanager.com/gtag/js?id=AW-16474759584", async: true },
+      {
+        children: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'AW-16474759584');`,
+      },
+    ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
