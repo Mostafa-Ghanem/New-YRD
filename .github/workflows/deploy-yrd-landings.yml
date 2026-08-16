@@ -1,0 +1,26 @@
+name: Deploy YRD Google Ads Landings
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feat/google-ads-landing-pages
+    paths:
+      - 'landing-worker/**'
+      - '.github/workflows/deploy-yrd-landings.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy isolated YRD ad landings
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: landing-worker
+          command: deploy
