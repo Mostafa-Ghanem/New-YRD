@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
+import { captureAttribution } from "@/lib/lead";
 
 function NotFoundComponent() {
   return (
@@ -88,12 +89,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "YRD — Interior Design & Construction, Cairo since 1996" },
       {
         property: "og:description",
-        content: "YRD designs and builds corporate, commercial and residential interiors. Cairo since 1996 — 120k+ square meters delivered across 15+ countries.",
+        content:
+          "YRD designs and builds corporate, commercial and residential interiors. Cairo since 1996 — 120k+ square meters delivered across 15+ countries.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "YRD — Interior Design & Construction, Cairo since 1996" },
-      { name: "twitter:description", content: "YRD designs and builds corporate, commercial and residential interiors. Cairo since 1996 — 120k+ square meters delivered across 15+ countries." },
+      {
+        name: "twitter:description",
+        content:
+          "YRD designs and builds corporate, commercial and residential interiors. Cairo since 1996 — 120k+ square meters delivered across 15+ countries.",
+      },
       // og:image is intentionally NOT set on the root — TanStack head() concatenates
       // into every match, so a root og:image would override every leaf route's image.
       // Each leaf route sets its own og:image / twitter:image.
@@ -140,6 +146,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(() => captureAttribution(), []);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -149,4 +156,3 @@ function RootComponent() {
     </QueryClientProvider>
   );
 }
-

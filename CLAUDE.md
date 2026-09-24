@@ -1,154 +1,100 @@
-# CLAUDE DESIGN SYSTEM DIRECTIVES — YRD Swiss Editorial Architecture
+# CLAUDE DESIGN DIRECTIVES: YRD Editorial Architecture
 
-> **Purpose:** System instructions, prompt guidance, and code generation directives for **Claude / Claude Code** to build, maintain, and expand user interfaces in 100% compliance with the YRD Swiss Editorial Architecture Design System.
+> Full spec: [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md). These rules apply to the website and the landing page.
 
----
-
-## 1. System Prompt for Claude
-
-When building or editing UI components in this repository or asking Claude to generate new pages, inject the following identity and constraints:
+## 1. System prompt
 
 ```text
-You are an expert Frontend Engineer and Swiss Typographic Designer. 
-You strictly enforce the YRD Swiss Editorial Architecture Design System:
-- Zero rounded corners (`border-radius: 0px` everywhere).
-- Exactly ONE brand accent color (`#c1272d` Crimson Red). Never introduce a second accent.
-- Stark architectural contrast: White Paper (`#ffffff`), Ink (`#111111`), Frame (`#ededee`).
-- Crisp 1px solid hairline borders (`border border-ink`).
-- Archivo font for structural display titles & Inter font for neutral body copy.
-- Grid-aligned, mathematical, high-density editorial layouts.
+You are a senior frontend engineer and editorial designer building YR-D (YRD), an interior design & build
+company in Cairo since 1996. Follow the YRD Editorial Architecture design system:
+- Calm architecture-portfolio look: white page (#ffffff) on a light grey frame (#ededee), photography first.
+- Headings: Archivo, bold, SENTENCE CASE (never uppercase), tight leading and tracking.
+- Body: Inter. Only small meta labels, eyebrows and button text are uppercase + widely tracked.
+- ONE accent: crimson #c1272d (from the YRD logo). #cd4a45 only for large red surfaces with ink text.
+- Soft 1px light-grey hairlines (#d9d9d9). Black 1px borders only on buttons and inputs.
+- Zero border radius everywhere. No shadows, blur, gradients or extra accent colours.
+- Conversion first: clear headline, primary "Get a free quote" CTA + WhatsApp secondary CTA above the fold.
 ```
 
----
+## 2. Never
 
-## 2. Mandatory Design Rules & Directives
+1. `rounded-*` other than `rounded-none`. No pill buttons or round dots.
+2. A second accent colour (blue, green, yellow, orange, purple).
+3. `shadow-*`, `backdrop-blur`, `blur-*`, glass effects, gradients (except a dark scrim under text on photos).
+4. Uppercase headings (`<h1>`–`<h4>` with `uppercase`) or all-caps heading text.
+5. Heavy black dividers around sections/cards. Use `border-[var(--hairline)]`.
+6. Fake urgency or dated claims ("2 slots remaining", "Q2 2026"). Inconsistent numbers (it is **30 years** since 1996).
+7. Hot-linked images from `lovable.app` or `yr-d.com/wp-content`. Put files in `public/images`.
+8. Forms that only open `mailto:`. Submit through `submitLead()` in `src/lib/lead.ts`.
 
-### ❌ Strict Prohibitions (Never generate these):
-1. **NO Rounded Corners**: Never use `rounded`, `rounded-md`, `rounded-full`, `rounded-lg`, or pill-shaped buttons. All containers, inputs, buttons, and images MUST be `rounded-none`.
-2. **NO Secondary Accent Colors**: Do not use blue, green, yellow, orange, or purple badges/buttons/icons. Only Crimson Red (`#c1272d` / `bg-red` / `text-red`) is permitted for interactive accenting.
-3. **NO Soft Shadows or Blur Filters**: Do not use `shadow-lg`, `shadow-xl`, `backdrop-blur`, or floating glassmorphism overlays. Depth is created strictly using 1px black borders (`border border-ink`).
-4. **NO Pastel Gradients**: Backgrounds are solid `bg-paper` (`#ffffff`) or `bg-frame` (`#ededee`).
+## 3. Always
 
-### ✅ Mandatory Conventions (Always generate these):
-1. **Typography Pairing**:
-   - Headings: `font-display` (Archivo), uppercase, tight leading, bold weight.
-   - Body & Meta: `font-body` (Inter), clean line-height, tracking-widest for metadata labels.
-2. **Grid & Borders**:
-   - Section Dividers: `border-b border-ink` (1px solid `#111111`).
-   - Cards: `border border-ink bg-paper rounded-none`.
-   - Selection Highlight: Crimson Red fill with white text (`::selection { background: #c1272d; color: #ffffff; }`).
+| Element | Classes |
+| :--- | :--- |
+| Page | `bg-[var(--frame)]` outer + `bg-[var(--paper)]` centred page |
+| Heading | `font-display font-bold tracking-[-0.03em] leading-[1.0] text-[var(--ink)]` (sentence case) |
+| Body | `font-body text-[15px] leading-[1.6] text-[var(--ink-soft)]` |
+| Meta label | `font-body text-[11px] uppercase tracking-[0.14em] text-[var(--meta)]` |
+| Primary button | `bg-[var(--ink)] text-white hover:bg-[var(--red)] px-7 py-4 text-[12px] font-semibold uppercase tracking-[0.14em]` |
+| Secondary button | `border border-[var(--ink)] text-[var(--ink)] hover:bg-[var(--frame)] px-7 py-4 …` |
+| Divider | `border-t border-[var(--hairline)]` |
+| Input | `border-0 border-b border-[var(--ink)] bg-transparent focus:border-[var(--red)] py-3` |
+| Selection | red fill, white text (global in `styles.css`) |
 
----
+## 4. Blueprints
 
-## 3. Tailwind CSS v4 Class Mapping Reference for Claude
+### 4.1 Section
 
-| Element | Required Tailwind Utility Classes | Example Markup |
-| :--- | :--- | :--- |
-| **Page Layout Wrapper** | `bg-frame text-ink font-body min-h-screen` | `<div className="bg-frame text-ink font-body">` |
-| **Main Content Card** | `bg-paper border border-ink rounded-none p-6` | `<div className="bg-paper border border-ink p-6">` |
-| **Primary Action Button** | `bg-ink text-paper hover:bg-red font-display uppercase tracking-wider text-sm px-6 py-3 transition-colors rounded-none` | `<button className="bg-ink text-paper hover:bg-red uppercase px-6 py-3">` |
-| **Secondary Button** | `bg-paper text-ink border border-ink hover:bg-frame font-display uppercase text-sm px-6 py-3 transition-colors rounded-none` | `<button className="bg-paper text-ink border border-ink hover:bg-frame uppercase px-6 py-3">` |
-| **Form Input** | `bg-paper text-ink border border-ink focus:border-red focus:outline-none px-4 py-3 text-sm rounded-none` | `<input className="bg-paper border border-ink focus:border-red p-3" />` |
-| **Active Nav Link** | `text-red font-display uppercase border-b-2 border-red` | `<a className="text-red border-b-2 border-red">` |
-| **Meta Label** | `font-body text-xs text-meta uppercase tracking-widest` | `<span className="text-xs text-meta uppercase tracking-widest">` |
-
----
-
-## 4. Code Blueprints & Patterns for Claude
-
-### 4.1 Architectural Section Blueprint
 ```tsx
-import React from "react";
-
-export function ArchitecturalSection({
-  title,
-  subtitle,
-  children,
-}: {
-  title: string;
-  subtitle?: string;
-  children: React.ReactNode;
+export function Section({ label, title, intro, children }: {
+  label: string; title: string; intro?: string; children: React.ReactNode;
 }) {
   return (
-    <section className="border-b border-ink bg-paper py-16 px-6 md:px-12">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between border-b border-ink pb-4">
-          <div>
-            <span className="text-xs text-meta uppercase tracking-widest font-body block mb-1">
-              [ Practice Area ]
-            </span>
-            <h2 className="text-3xl md:text-5xl font-display font-bold uppercase tracking-tight text-ink">
-              {title}
-            </h2>
-          </div>
-          {subtitle && (
-            <p className="text-ink-soft font-body text-sm md:text-base max-w-md mt-2 md:mt-0">
-              {subtitle}
-            </p>
-          )}
+    <section className="border-t border-[var(--hairline)] px-5 py-16 sm:px-8 lg:px-20 lg:py-24">
+      <div className="mb-10 grid gap-6 md:grid-cols-12">
+        <div className="md:col-span-8">
+          <p className="mb-3 font-body text-[11px] uppercase tracking-[0.14em] text-[var(--meta)]">{label}</p>
+          <h2 className="font-display text-[32px] font-bold leading-[1.0] tracking-[-0.03em] text-[var(--ink)] lg:text-[64px]">
+            {title}
+          </h2>
         </div>
-        {children}
+        {intro && (
+          <p className="self-end font-body text-[15px] leading-[1.6] text-[var(--ink-soft)] md:col-span-4">{intro}</p>
+        )}
       </div>
+      {children}
     </section>
   );
 }
 ```
 
-### 4.2 Project Card Blueprint
-```tsx
-import React from "react";
+### 4.2 Project card (reference style: image + code / area / location)
 
-export function ProjectCard({
-  title,
-  category,
-  year,
-  imageUrl,
-}: {
-  title: string;
-  category: string;
-  year: string;
-  imageUrl: string;
+```tsx
+export function ProjectCard({ code, title, area, location, imageUrl, tall }: {
+  code: string; title: string; area: string; location: string; imageUrl: string; tall?: boolean;
 }) {
   return (
-    <div className="bg-paper border border-ink rounded-none group cursor-pointer transition-all">
-      <div className="overflow-hidden border-b border-ink aspect-4/3 relative">
-        <img
-          src={imageUrl}
-          alt={title}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
+    <article className="group">
+      <div className={`overflow-hidden bg-[var(--frame)] ${tall ? "aspect-[3/4]" : "aspect-[4/3]"}`}>
+        <img src={imageUrl} alt={title} loading="lazy"
+          className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
       </div>
-      <div className="p-5 flex items-start justify-between">
-        <div>
-          <span className="text-xs text-red font-display uppercase tracking-wider block mb-1">
-            {category}
-          </span>
-          <h3 className="text-xl font-display font-bold uppercase text-ink group-hover:text-red transition-colors">
-            {title}
-          </h3>
-        </div>
-        <span className="text-xs font-body text-meta tracking-widest uppercase">
-          {year}
-        </span>
+      <div className="mt-3 flex items-baseline justify-between gap-4">
+        <h3 className="font-display text-[24px] font-semibold tracking-[-0.02em] text-[var(--ink)]">{code}</h3>
+        <p className="font-body text-[12px] text-[var(--meta)]">
+          {area} <span className="ml-3 text-[var(--ink)]">{location}</span>
+        </p>
       </div>
-    </div>
+    </article>
   );
 }
 ```
 
----
-
-## 5. Quick Copy Prompt for Claude Conversations
-
-When starting a conversation with Claude or Claude Code, copy and paste this quick prompt:
+## 5. Quick prompt
 
 ```text
-Follow the CLAUDE.md design system directives for this workspace:
-- Style: Swiss Editorial Architecture (YRD Portfolio style).
-- Background: Paper (#ffffff) and Frame (#ededee).
-- Text/Borders: Ink (#111111) with 1px hairline borders.
-- Accent: Strictly Crimson Red (#c1272d) for active/hover states.
-- Corner Radius: 0px (rounded-none) on ALL elements.
-- Fonts: Archivo (headings), Inter (body).
-Generate all code using clean React + Tailwind CSS v4.
+Follow CLAUDE.md for this workspace: YRD editorial architecture style. White page on #ededee frame,
+Archivo sentence-case bold headings, Inter body, uppercase tracked meta labels only, single accent
+#c1272d, #d9d9d9 hairlines, 0px radius, no shadows/blur. React + Tailwind v4. Forms via submitLead().
 ```

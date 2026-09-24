@@ -15,13 +15,13 @@ Generate a complete, production-ready React homepage component using Tailwind CS
 2. Palette:
    - Paper (#ffffff) - main background & cards
    - Frame (#ededee) - page background framing
-   - Ink (#111111) - primary text, borders, headers, primary buttons
+   - Ink (#111111) - primary text, headers, primary buttons; Hairline (#d9d9d9) - dividers
    - Ink Soft (#555555) - subtitles & description copy
    - Meta (#8a8a8a) - captions & mono-spaced labels
    - Accent: Crimson Red (#c1272d) - STRICTLY the ONLY accent color for badges, hover states, selection, and ping indicators.
-3. Borders: Architectural 1px solid hairline borders (border border-ink or border-b border-ink).
+3. Borders: soft 1px light-grey hairlines (border-[var(--hairline)], #d9d9d9); black borders only on buttons/inputs.
 4. Typography:
-   - Headings: font-display (Archivo), uppercase, heavy weights, bold structural typography.
+   - Headings: font-display (Archivo), SENTENCE CASE (never uppercase), bold, tight tracking.
    - Body & Meta: font-body (Inter), tracking-widest for metadata.
 
 ---

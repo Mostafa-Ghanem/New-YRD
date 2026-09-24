@@ -67,14 +67,38 @@ const CLIENT_LOGOS = [
 ];
 
 const VALUES = [
-  { t: "Customer stratification", d: "Every design and delivery decision starts with the client's functional and aesthetic brief." },
-  { t: "Talented staff", d: "Our people are the studio — architects and engineers with three decades of accumulated craft." },
-  { t: "Ambition", d: "We challenge the ordinary on every project and raise the bar for what a fit-out can be." },
-  { t: "Passion", d: "We love what we build — and that shows in the small details visible at handover." },
-  { t: "Understanding", d: "We listen first. We learn the business, the culture, the way people work, then we draw." },
-  { t: "Professionalism", d: "Clear contracts. Committed programmes. One accountable team from design to keys." },
-  { t: "Teamworking", d: "One integrated team across design, construction and supply — no coordination gap." },
-  { t: "Continuous development", d: "We invest in knowledge, tools and supplier relationships to stay ahead every year." },
+  {
+    t: "Customer stratification",
+    d: "Every design and delivery decision starts with the client's functional and aesthetic brief.",
+  },
+  {
+    t: "Talented staff",
+    d: "Our people are the studio — architects and engineers with three decades of accumulated craft.",
+  },
+  {
+    t: "Ambition",
+    d: "We challenge the ordinary on every project and raise the bar for what a fit-out can be.",
+  },
+  {
+    t: "Passion",
+    d: "We love what we build — and that shows in the small details visible at handover.",
+  },
+  {
+    t: "Understanding",
+    d: "We listen first. We learn the business, the culture, the way people work, then we draw.",
+  },
+  {
+    t: "Professionalism",
+    d: "Clear contracts. Committed programmes. One accountable team from design to keys.",
+  },
+  {
+    t: "Teamworking",
+    d: "One integrated team across design, construction and supply — no coordination gap.",
+  },
+  {
+    t: "Continuous development",
+    d: "We invest in knowledge, tools and supplier relationships to stay ahead every year.",
+  },
 ];
 
 const STATS = [
@@ -85,27 +109,77 @@ const STATS = [
 ];
 
 const TEAM = [
-  { role: "Design leadership", desc: "Architects and interior designers leading concept, spatial studies and material specification." },
-  { role: "Project management", desc: "Project managers and site engineers accountable for programme, procurement and quality." },
-  { role: "MEP engineering", desc: "In-house electrical, HVAC, plumbing and fire-fighting design — no consultant/contractor gap." },
-  { role: "Furniture & supply", desc: "Bespoke joinery, imported and locally sourced furniture, curtains, accessories and art." },
+  {
+    role: "Design leadership",
+    desc: "Architects and interior designers leading concept, spatial studies and material specification.",
+  },
+  {
+    role: "Project management",
+    desc: "Project managers and site engineers accountable for programme, procurement and quality.",
+  },
+  {
+    role: "MEP engineering",
+    desc: "In-house electrical, HVAC, plumbing and fire-fighting design — no consultant/contractor gap.",
+  },
+  {
+    role: "Furniture & supply",
+    desc: "Bespoke joinery, imported and locally sourced furniture, curtains, accessories and art.",
+  },
 ];
 
 const MILESTONES = [
-  { y: "1996", t: "Founded in Cairo as an interior design studio focused on corporate offices.", img: IMG.aboutOne },
-  { y: "2005–2015", t: "Expansion into retail and commercial — brand roll-outs for international names across Egypt.", img: IMG.studio5 },
-  { y: "2016–2020", t: "Shift to a turnkey model: design, construction and furniture supply under one contract.", img: IMG.studio4 },
-  { y: "2021–2024", t: "Flagship HQ projects (Airliquide, Anasia, El Sewedy, Homzmart) and international expansion.", img: IMG.hero },
-  { y: "Today", t: "60+ repeat clients and projects delivered in 15+ countries across Europe, the Gulf and Africa.", img: IMG.studio3 },
+  {
+    y: "1996",
+    t: "Founded in Cairo as an interior design studio focused on corporate offices.",
+    img: IMG.aboutOne,
+  },
+  {
+    y: "2005–2015",
+    t: "Expansion into retail and commercial — brand roll-outs for international names across Egypt.",
+    img: IMG.studio5,
+  },
+  {
+    y: "2016–2020",
+    t: "Shift to a turnkey model: design, construction and furniture supply under one contract.",
+    img: IMG.studio4,
+  },
+  {
+    y: "2021–2024",
+    t: "Flagship HQ projects (Airliquide, Anasia, El Sewedy, Homzmart) and international expansion.",
+    img: IMG.hero,
+  },
+  {
+    y: "Today",
+    t: "60+ repeat clients and projects delivered in 15+ countries across Europe, the Gulf and Africa.",
+    img: IMG.studio3,
+  },
 ];
 
 const DIFFERENTIATORS = [
-  { t: "Single-source responsibility", d: "One contract, one team, from concept to keys — no coordination gap between consultant and contractor." },
-  { t: "Delivered on programme", d: "Since 1996 we've refined planning and site management. Flagship projects handed over ahead of schedule." },
-  { t: "Curated supplier network", d: "Long-standing relationships with the best suppliers and trades — consistent quality, on-time supply." },
-  { t: "International footprint", d: "15+ countries delivered, with local site management and close oversight from the senior team in Cairo." },
-  { t: "Budget transparency", d: "Open-book procurement and detailed BOQs — you see every line item before you sign." },
-  { t: "In-house MEP", d: "Electrical, HVAC and plumbing engineered under the same roof as the design — coordination is built in." },
+  {
+    t: "Single-source responsibility",
+    d: "One contract, one team, from concept to keys — no coordination gap between consultant and contractor.",
+  },
+  {
+    t: "Delivered on programme",
+    d: "Since 1996 we've refined planning and site management. Flagship projects handed over ahead of schedule.",
+  },
+  {
+    t: "Curated supplier network",
+    d: "Long-standing relationships with the best suppliers and trades — consistent quality, on-time supply.",
+  },
+  {
+    t: "International footprint",
+    d: "15+ countries delivered, with local site management and close oversight from the senior team in Cairo.",
+  },
+  {
+    t: "Budget transparency",
+    d: "Open-book procurement and detailed BOQs — you see every line item before you sign.",
+  },
+  {
+    t: "In-house MEP",
+    d: "Electrical, HVAC and plumbing engineered under the same roof as the design — coordination is built in.",
+  },
 ];
 
 /* ─── HOOKS ─── */
@@ -212,7 +286,6 @@ export const Route = createFileRoute("/about")({
 
 /* Header + Footer now come from shared components. */
 
-
 function Hero() {
   const { ref, seen } = useReveal<HTMLDivElement>();
   return (
@@ -231,7 +304,9 @@ function Hero() {
         }}
       />
       <div className="relative grid gap-10 lg:grid-cols-12 lg:gap-8">
-        <div className={`lg:col-span-7 transition-all duration-1000 ${seen ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}>
+        <div
+          className={`lg:col-span-7 transition-all duration-1000 ${seen ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}
+        >
           <p className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--meta)]">
             <span className="inline-block h-[1px] w-8 bg-[var(--red)]" aria-hidden />
             About YRD · Cairo studio · Est. 1996
@@ -240,15 +315,17 @@ function Hero() {
             id="about-h1"
             className="font-display font-bold leading-[0.92] tracking-[-0.035em] text-[44px] sm:text-[64px] lg:text-[104px]"
           >
-            A design &amp; build<br />
-            interior studio<br />
+            A design &amp; build
+            <br />
+            interior studio
+            <br />
             <span className="text-[var(--red)]">since 1996.</span>
           </h1>
           <p className="mt-8 max-w-[58ch] text-[16px] leading-[1.75] text-[var(--ink-soft)] lg:text-[18px]">
-            <strong className="text-[var(--ink)]">YRD</strong> designs, builds and furnishes corporate, commercial
-            and residential interiors — in Cairo, and in fifteen more countries. Thirty years of practice, one
-            accountable team, and a single obsession: meeting our clients' functional requirements in a beautiful
-            and simple manner.
+            <strong className="text-[var(--ink)]">YRD</strong> designs, builds and furnishes
+            corporate, commercial and residential interiors — in Cairo, and in fifteen more
+            countries. Thirty years of practice, one accountable team, and a single obsession:
+            meeting our clients' functional requirements in a beautiful and simple manner.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
@@ -256,7 +333,9 @@ function Hero() {
               className="group inline-flex items-center gap-2 bg-[var(--ink)] px-6 py-4 font-body text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[var(--red)]"
             >
               Start a project
-              <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+              <span aria-hidden className="transition-transform group-hover:translate-x-1">
+                →
+              </span>
             </a>
             <Link
               to="/services"
@@ -266,7 +345,9 @@ function Hero() {
             </Link>
           </div>
         </div>
-        <div className={`lg:col-span-5 transition-all duration-1000 delay-200 ${seen ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}>
+        <div
+          className={`lg:col-span-5 transition-all duration-1000 delay-200 ${seen ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}
+        >
           <figure className="relative aspect-[4/5] overflow-hidden bg-[var(--ink)]/5">
             <img
               src={IMG.hero}
@@ -289,7 +370,17 @@ function Hero() {
   );
 }
 
-function StatItem({ n, l, suffix, active }: { n: number; l: string; suffix: string; active: boolean }) {
+function StatItem({
+  n,
+  l,
+  suffix,
+  active,
+}: {
+  n: number;
+  l: string;
+  suffix: string;
+  active: boolean;
+}) {
   const v = useCountUp(n, active);
   return (
     <div className="border-l border-[var(--hairline)] pl-5 first:border-l-0 first:pl-0 sm:pl-6">
@@ -297,7 +388,9 @@ function StatItem({ n, l, suffix, active }: { n: number; l: string; suffix: stri
         {v}
         <span className="text-[var(--red)]">{suffix}</span>
       </dt>
-      <dd className="mt-3 font-body text-[11px] uppercase tracking-[0.14em] text-[var(--meta)]">{l}</dd>
+      <dd className="mt-3 font-body text-[11px] uppercase tracking-[0.14em] text-[var(--meta)]">
+        {l}
+      </dd>
     </div>
   );
 }
@@ -305,7 +398,10 @@ function StatItem({ n, l, suffix, active }: { n: number; l: string; suffix: stri
 function StatsBand() {
   const { ref, seen } = useReveal<HTMLDivElement>();
   return (
-    <section ref={ref} className="border-y border-[var(--hairline)] bg-[var(--frame)] px-5 py-12 sm:px-8 lg:px-20 lg:py-14">
+    <section
+      ref={ref}
+      className="border-y border-[var(--hairline)] bg-[var(--frame)] px-5 py-12 sm:px-8 lg:px-20 lg:py-14"
+    >
       <dl className="grid grid-cols-2 gap-y-8 sm:grid-cols-4">
         {STATS.map((s) => (
           <StatItem key={s.l} n={s.n} l={s.l} suffix={s.suffix} active={seen} />
@@ -318,7 +414,10 @@ function StatsBand() {
 function StorySection() {
   const { ref, seen } = useReveal<HTMLDivElement>();
   return (
-    <section ref={ref} className="border-b border-[var(--hairline)] px-5 py-16 sm:px-8 lg:px-20 lg:py-24">
+    <section
+      ref={ref}
+      className="border-b border-[var(--hairline)] px-5 py-16 sm:px-8 lg:px-20 lg:py-24"
+    >
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-4">
           <p className="font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--meta)]">
@@ -329,7 +428,9 @@ function StorySection() {
           </h2>
         </div>
         <div className="lg:col-span-8">
-          <div className={`grid gap-6 sm:grid-cols-2 transition-all duration-1000 ${seen ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}>
+          <div
+            className={`grid gap-6 sm:grid-cols-2 transition-all duration-1000 ${seen ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}
+          >
             <figure className="overflow-hidden aspect-[4/5]">
               <img
                 src={IMG.aboutOne}
@@ -350,14 +451,16 @@ function StorySection() {
             </div>
           </div>
           <p className="mt-10 max-w-[60ch] text-[16px] leading-[1.85] text-[var(--ink-soft)] lg:text-[17px]">
-            YRD was established in Cairo in 1996 by a group of Egyptian architects and designers with a
-            clear vision: to deliver an integrated interior service that closes the traditional gap between
-            consultant and contractor. We started with corporate offices for local companies, then
-            expanded through the following decades into retail, hospitality and premium residential.
+            YRD was established in Cairo in 1996 by a group of Egyptian architects and designers
+            with a clear vision: to deliver an integrated interior service that closes the
+            traditional gap between consultant and contractor. We started with corporate offices for
+            local companies, then expanded through the following decades into retail, hospitality
+            and premium residential.
           </p>
           <p className="mt-4 max-w-[60ch] text-[16px] leading-[1.85] text-[var(--ink-soft)] lg:text-[17px]">
-            Today the studio operates as one integrated team — designers, engineers, project managers,
-            joiners and suppliers — under a single contract from first sketch to signed handover.
+            Today the studio operates as one integrated team — designers, engineers, project
+            managers, joiners and suppliers — under a single contract from first sketch to signed
+            handover.
           </p>
         </div>
       </div>
@@ -384,9 +487,10 @@ function MissionVision() {
           </h2>
         </div>
         <p className="relative mt-8 max-w-[52ch] text-[16px] leading-[1.85] text-white/85 lg:text-[18px]">
-          Delivering office spaces with high quality in terms of design and implementation — within an
-          ideal budget and in a limited time — through advanced designs, careful planning, a wide network
-          of suppliers, and a good choice of subcontractors, all managed by a professional team of engineers.
+          Delivering office spaces with high quality in terms of design and implementation — within
+          an ideal budget and in a limited time — through advanced designs, careful planning, a wide
+          network of suppliers, and a good choice of subcontractors, all managed by a professional
+          team of engineers.
         </p>
       </div>
       <div className="relative flex flex-col justify-between overflow-hidden bg-[var(--red)] px-5 py-14 text-white sm:px-8 lg:min-h-[560px] lg:px-16 lg:py-20">
@@ -405,8 +509,8 @@ function MissionVision() {
           </h2>
         </div>
         <p className="relative mt-8 max-w-[52ch] text-[16px] leading-[1.85] text-white/90 lg:text-[18px]">
-          To be the best office-space service provider for design and implementation in the local market —
-          and to extend that same standard to regional and international markets.
+          To be the best office-space service provider for design and implementation in the local
+          market — and to extend that same standard to regional and international markets.
         </p>
       </div>
     </section>
@@ -417,7 +521,10 @@ function ValuesGrid() {
   const [active, setActive] = useState(0);
   const { ref, seen } = useReveal<HTMLDivElement>();
   return (
-    <section ref={ref} className="border-b border-[var(--hairline)] px-5 py-16 sm:px-8 lg:px-20 lg:py-24">
+    <section
+      ref={ref}
+      className="border-b border-[var(--hairline)] px-5 py-16 sm:px-8 lg:px-20 lg:py-24"
+    >
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-4">
           <p className="font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--meta)]">
@@ -427,8 +534,8 @@ function ValuesGrid() {
             What we believe in.
           </h2>
           <p className="mt-6 max-w-[42ch] text-[15px] leading-[1.8] text-[var(--ink-soft)]">
-            Eight principles that guide every daily decision — from the first client meeting to the last
-            touch before handover.
+            Eight principles that guide every daily decision — from the first client meeting to the
+            last touch before handover.
           </p>
           <figure className="mt-8 hidden aspect-[4/5] overflow-hidden lg:block">
             <img
@@ -439,7 +546,9 @@ function ValuesGrid() {
             />
           </figure>
         </div>
-        <ol className={`lg:col-span-8 transition-all duration-1000 ${seen ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}>
+        <ol
+          className={`lg:col-span-8 transition-all duration-1000 ${seen ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}
+        >
           {VALUES.map((v, i) => (
             <li
               key={v.t}
@@ -448,7 +557,9 @@ function ValuesGrid() {
                 active === i ? "bg-[var(--frame)]" : ""
               }`}
             >
-              <span className="font-body text-[11px] font-semibold text-[var(--red)]">0{i + 1}</span>
+              <span className="font-body text-[11px] font-semibold text-[var(--red)]">
+                0{i + 1}
+              </span>
               <h3 className="font-display text-[22px] font-semibold leading-tight text-[var(--ink)] lg:text-[26px]">
                 {v.t}
               </h3>
@@ -499,21 +610,27 @@ function SuccessFactors() {
       <div className="mb-14 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-14">
         <div className="lg:col-span-7">
           <p className="font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--meta)]">
-            <span className="mr-3 inline-block h-[1px] w-8 translate-y-[-4px] bg-[var(--red)] align-middle" aria-hidden />
+            <span
+              className="mr-3 inline-block h-[1px] w-8 translate-y-[-4px] bg-[var(--red)] align-middle"
+              aria-hidden
+            />
             Why clients choose YRD
           </p>
           <h2
             id="success-factors-h2"
             className="mt-3 font-display text-[34px] font-bold leading-[1.05] tracking-tight lg:text-[56px]"
           >
-            Four factors that decide<br />
-            whether an interior project<br />
+            Four factors that decide
+            <br />
+            whether an interior project
+            <br />
             <span className="text-[var(--red)]">actually succeeds.</span>
           </h2>
         </div>
         <p className="max-w-[48ch] text-[15px] leading-[1.85] text-[var(--ink-soft)] lg:col-span-5 lg:text-[16px]">
-          For more than 25 years we've studied every project we deliver to isolate the factors that have
-          the greatest impact on success. These four are the ones we engineer into the brief from day one.
+          For 30 years we've studied every project we deliver to isolate the factors that have the
+          greatest impact on success. These four are the ones we engineer into the brief from day
+          one.
         </p>
       </div>
 
@@ -556,8 +673,8 @@ function SuccessFactors() {
       </ol>
 
       <p className="mt-14 max-w-[62ch] border-l-2 border-[var(--red)] pl-5 font-display text-[18px] italic leading-[1.55] text-[var(--ink)] lg:text-[22px]">
-        Through our previous projects, clients have consistently confirmed the positive impact of these
-        four factors on the outcome — visible in every hand-over.
+        Through our previous projects, clients have consistently confirmed the positive impact of
+        these four factors on the outcome — visible in every hand-over.
       </p>
     </section>
   );
@@ -590,11 +707,13 @@ function MilestoneCard({ y, t, img, index }: { y: string; t: string; img: string
   );
 }
 
-
 function TeamSection() {
   const { ref, seen } = useReveal<HTMLDivElement>();
   return (
-    <section ref={ref} className="border-b border-[var(--hairline)] px-5 py-16 sm:px-8 lg:px-20 lg:py-24">
+    <section
+      ref={ref}
+      className="border-b border-[var(--hairline)] px-5 py-16 sm:px-8 lg:px-20 lg:py-24"
+    >
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-5">
           <p className="font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--meta)]">
@@ -604,16 +723,28 @@ function TeamSection() {
             One team, under one roof.
           </h2>
           <p className="mt-6 max-w-[46ch] text-[15px] leading-[1.85] text-[var(--ink-soft)] lg:text-[16px]">
-            Design, engineering, project management and supply — every discipline the project needs, in the
-            same studio. That's how information flows without loss, and how the coordination burden stays
-            with us instead of on the client.
+            Design, engineering, project management and supply — every discipline the project needs,
+            in the same studio. That's how information flows without loss, and how the coordination
+            burden stays with us instead of on the client.
           </p>
-          <div className={`mt-8 grid grid-cols-2 gap-3 transition-all duration-1000 ${seen ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}>
+          <div
+            className={`mt-8 grid grid-cols-2 gap-3 transition-all duration-1000 ${seen ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}
+          >
             <figure className="aspect-square overflow-hidden">
-              <img src={IMG.studio2} alt="Team delivery — El Sewedy office" className="h-full w-full object-cover" loading="lazy" />
+              <img
+                src={IMG.studio2}
+                alt="Team delivery — El Sewedy office"
+                className="h-full w-full object-cover"
+                loading="lazy"
+              />
             </figure>
             <figure className="aspect-square overflow-hidden">
-              <img src={IMG.studio3} alt="Team delivery — Homzmart HQ" className="h-full w-full object-cover" loading="lazy" />
+              <img
+                src={IMG.studio3}
+                alt="Team delivery — Homzmart HQ"
+                className="h-full w-full object-cover"
+                loading="lazy"
+              />
             </figure>
           </div>
         </div>
@@ -626,8 +757,12 @@ function TeamSection() {
               }`}
               style={{ transitionDelay: `${i * 90}ms` }}
             >
-              <span className="font-body text-[11px] font-semibold text-[var(--red)]">0{i + 1}</span>
-              <h3 className="mt-2 font-display text-[20px] font-semibold text-[var(--ink)]">{t.role}</h3>
+              <span className="font-body text-[11px] font-semibold text-[var(--red)]">
+                0{i + 1}
+              </span>
+              <h3 className="mt-2 font-display text-[20px] font-semibold text-[var(--ink)]">
+                {t.role}
+              </h3>
               <p className="mt-3 text-[14px] leading-[1.75] text-[var(--ink-soft)]">{t.desc}</p>
               <span className="mt-6 block h-[2px] w-8 bg-[var(--red)] transition-all duration-500 group-hover:w-16" />
             </li>
@@ -695,32 +830,44 @@ function Achievements() {
             "Long-standing partnerships with leading suppliers of furniture, materials and MEP systems.",
           ].map((line, i) => (
             <li key={i} className="flex gap-4 text-[15px] leading-[1.8] text-[var(--ink)]">
-              <span className="mt-2 block h-[6px] w-[6px] flex-shrink-0 rounded-none bg-[var(--red)]" aria-hidden />
+              <span
+                className="mt-2 block h-[6px] w-[6px] flex-shrink-0 rounded-none bg-[var(--red)]"
+                aria-hidden
+              />
               <span>{line}</span>
             </li>
           ))}
         </ul>
       </div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-        {[IMG.hero, IMG.studio1, IMG.studio2, IMG.studio3, IMG.studio4, IMG.studio5, IMG.aboutOne, IMG.values].map(
-          (src, i) => (
-            <figure
-              key={i}
-              className={`group relative overflow-hidden ${
-                i === 0 ? "col-span-2 row-span-2 aspect-square lg:col-span-2 lg:row-span-2" : "aspect-square"
-              }`}
-            >
-              <img
-                src={src}
-                alt=""
-                aria-hidden
-                className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-[1.06]"
-                loading="lazy"
-              />
-              <span className="pointer-events-none absolute inset-0 bg-[var(--ink)]/0 transition-colors duration-500 group-hover:bg-[var(--ink)]/10" />
-            </figure>
-          ),
-        )}
+        {[
+          IMG.hero,
+          IMG.studio1,
+          IMG.studio2,
+          IMG.studio3,
+          IMG.studio4,
+          IMG.studio5,
+          IMG.aboutOne,
+          IMG.values,
+        ].map((src, i) => (
+          <figure
+            key={i}
+            className={`group relative overflow-hidden ${
+              i === 0
+                ? "col-span-2 row-span-2 aspect-square lg:col-span-2 lg:row-span-2"
+                : "aspect-square"
+            }`}
+          >
+            <img
+              src={src}
+              alt=""
+              aria-hidden
+              className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-[1.06]"
+              loading="lazy"
+            />
+            <span className="pointer-events-none absolute inset-0 bg-[var(--ink)]/0 transition-colors duration-500 group-hover:bg-[var(--ink)]/10" />
+          </figure>
+        ))}
       </div>
     </section>
   );
@@ -746,13 +893,17 @@ function WhyYRD() {
         <h2 className="mt-3 max-w-[20ch] font-display text-[34px] font-bold leading-[1.05] tracking-tight lg:text-[56px]">
           What sets us apart from the rest of the market.
         </h2>
-        <ul className={`mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 transition-all duration-1000 ${seen ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}>
+        <ul
+          className={`mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 transition-all duration-1000 ${seen ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}
+        >
           {DIFFERENTIATORS.map((d, i) => (
             <li key={d.t} className="group">
               <span className="block font-display text-[36px] font-bold leading-none text-[var(--red)]">
                 0{i + 1}
               </span>
-              <h3 className="mt-4 font-display text-[20px] font-semibold text-white lg:text-[22px]">{d.t}</h3>
+              <h3 className="mt-4 font-display text-[20px] font-semibold text-white lg:text-[22px]">
+                {d.t}
+              </h3>
               <p className="mt-3 text-[14px] leading-[1.75] text-white/70 lg:text-[15px]">{d.d}</p>
               <span className="mt-6 block h-[1px] w-8 bg-white/30 transition-all duration-500 group-hover:w-20 group-hover:bg-[var(--red)]" />
             </li>
@@ -776,8 +927,8 @@ function CTA() {
             <span className="text-[var(--red)]">20-minute conversation.</span>
           </h2>
           <p className="mt-6 max-w-[54ch] text-[16px] leading-[1.75] text-[var(--ink-soft)] lg:text-[18px]">
-            Send us your brief — we'll come back with a scoped proposal and a programme within two working
-            days. No obligation, no template. One contract, one team, concept to keys.
+            Send us your brief — we'll come back with a scoped proposal and a programme within two
+            working days. No obligation, no template. One contract, one team, concept to keys.
           </p>
         </div>
         <div className="flex flex-wrap gap-4 lg:col-span-4 lg:justify-end">
@@ -786,7 +937,9 @@ function CTA() {
             className="group inline-flex items-center gap-2 bg-[var(--ink)] px-6 py-4 font-body text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[var(--red)]"
           >
             Get a quote in 2 days
-            <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+            <span aria-hidden className="transition-transform group-hover:translate-x-1">
+              →
+            </span>
           </a>
           <Link
             to="/services"
@@ -799,7 +952,6 @@ function CTA() {
     </section>
   );
 }
-
 
 function About() {
   return (

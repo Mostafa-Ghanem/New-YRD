@@ -626,7 +626,7 @@ function CorporatePage() {
         <SiteHeader
           activeLabel="Corporate"
           activeStyle="border"
-          tagline="we think corporate"
+          tagline="Corporate interiors"
         />
         <main>
           <PageHero />

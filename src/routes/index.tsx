@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import { submitLead } from "@/lib/lead";
 import rayaAsset from "@/assets/raya.png.asset.json";
 import lazurdeBrandAsset from "@/assets/lazurde.png.asset.json";
 import lgAsset from "@/assets/lg.png.asset.json";
@@ -57,7 +58,6 @@ export const Route = createFileRoute("/")({
 });
 
 /* ─────────────────────────  DATA  ───────────────────────── */
-
 
 const PROJECTS = [
   {
@@ -250,23 +250,30 @@ const SERVICES = [
   {
     title: "Interior design",
     outcome: "A signed concept your board can defend.",
-    body:
-      "Concept, space planning, material specification, lighting and drawings — reviewed to the level a facilities director can audit.",
+    body: "Concept, space planning, material specification, lighting and drawings — reviewed to the level a facilities director can audit.",
     deliverables: ["Concept design", "Space planning", "Material boards", "Working drawings"],
   },
   {
     title: "Interior construction",
     outcome: "One accountable team from tender to handover.",
-    body:
-      "Programme, procurement, joinery, MEP coordination and on-site delivery. No coordination gap between the designer and the contractor.",
-    deliverables: ["Fit-out & finishing", "MEP coordination", "Joinery & millwork", "Site management"],
+    body: "Programme, procurement, joinery, MEP coordination and on-site delivery. No coordination gap between the designer and the contractor.",
+    deliverables: [
+      "Fit-out & finishing",
+      "MEP coordination",
+      "Joinery & millwork",
+      "Site management",
+    ],
   },
   {
     title: "Furniture supplying",
     outcome: "Ready-to-use interiors on the day of handover.",
-    body:
-      "Sourcing and manufacturing of loose and fixed furniture — bespoke joinery, specified international brands, curtains, accessories.",
-    deliverables: ["Bespoke joinery", "FF&E specification", "Imported brands", "Accessories & styling"],
+    body: "Sourcing and manufacturing of loose and fixed furniture — bespoke joinery, specified international brands, curtains, accessories.",
+    deliverables: [
+      "Bespoke joinery",
+      "FF&E specification",
+      "Imported brands",
+      "Accessories & styling",
+    ],
   },
 ];
 
@@ -274,8 +281,7 @@ const PROCESS = [
   {
     step: "01",
     title: "Design",
-    body:
-      "Brief, spatial studies, material direction. Signed concept before a single wall is drawn.",
+    body: "Brief, spatial studies, material direction. Signed concept before a single wall is drawn.",
     span: "2–6 weeks",
   },
   {
@@ -391,15 +397,16 @@ function useCountUp(target: number, active: boolean, duration = 1400) {
 function AnnouncementBar() {
   return (
     <div className="hidden items-center justify-between border-b border-[var(--hairline)] px-5 py-3 font-body text-[11px] uppercase tracking-[0.14em] text-[var(--meta)] sm:px-8 md:flex lg:px-20">
-      <div className="flex items-center gap-3">
-        <span className="relative flex h-2 w-2">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-none bg-[var(--red)] opacity-60" />
-          <span className="relative inline-flex h-2 w-2 rounded-none bg-[var(--red)]" />
-        </span>
-        <span>Now booking Q2 2026 · 2 slots remaining</span>
-      </div>
+      <span>Free project review · Scoped proposal in 2 working days</span>
       <div className="flex gap-8">
-        <span>Reply within 2 working days · No obligation</span>
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:text-[var(--ink)]"
+        >
+          WhatsApp +20 109 993 3371
+        </a>
         <a href="mailto:quote@yr-d.com" className="hover:text-[var(--ink)]">
           quote@yr-d.com
         </a>
@@ -408,116 +415,78 @@ function AnnouncementBar() {
   );
 }
 
-
-const HERO_WORDS = ["Corporate.", "Retail.", "Residential.", "Turnkey."];
+const WHATSAPP_URL =
+  "https://api.whatsapp.com/send?phone=201099933371&text=" +
+  encodeURIComponent("Hello YRD, I'd like a quote for an interior project.");
 
 function Hero() {
-  const [wordIdx, setWordIdx] = useState(0);
-  useEffect(() => {
-    const id = setInterval(() => setWordIdx((i) => (i + 1) % HERO_WORDS.length), 2200);
-    return () => clearInterval(id);
-  }, []);
-
   return (
-    <section className="relative px-5 pt-10 sm:px-8 sm:pt-14 lg:px-20 lg:pt-16" aria-labelledby="hero-title">
-      {/* subtle grid backdrop */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.04]"
-        style={{
-          backgroundImage:
-            "linear-gradient(var(--ink) 1px, transparent 1px), linear-gradient(90deg, var(--ink) 1px, transparent 1px)",
-          backgroundSize: "80px 80px",
-        }}
-      />
-
-      <div className="relative grid [grid-template-columns:repeat(12,minmax(0,1fr))] gap-x-2 gap-y-8 pb-10 sm:gap-8 lg:pb-14">
+    <section className="px-5 pt-8 sm:px-8 sm:pt-12 lg:px-20 lg:pt-14" aria-labelledby="hero-title">
+      <div className="grid [grid-template-columns:repeat(12,minmax(0,1fr))] gap-x-2 gap-y-6 pb-8 sm:gap-8 lg:pb-10">
         <div className="col-span-12 md:col-span-7 lg:col-span-8">
-          <p className="mb-8 flex flex-wrap items-center gap-x-3 gap-y-2 font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--meta)]">
-            <span className="inline-block h-[1px] w-8 bg-[var(--red)]" aria-hidden />
-            Cairo studio · Since 1996
-            <span className="mx-2 hidden text-[var(--hairline)] lg:inline">|</span>
-            <span className="hidden text-[var(--ink)] lg:inline">Fixed-fee design · 2-day proposal · No obligation</span>
+          <p className="mb-5 font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--meta)] sm:mb-6">
+            <span className="text-[var(--red)]">Design</span> / Build / Furnish · Cairo since 1996
           </p>
 
           <h1
             id="hero-title"
-            className="font-display font-bold leading-[0.92] tracking-[-0.035em] text-[var(--ink)]"
+            className="max-w-[14ch] font-display text-[40px] font-bold leading-[0.98] tracking-[-0.035em] text-[var(--ink)] sm:text-[56px] md:text-[64px] lg:text-[88px]"
           >
-            <span className="block text-[38px] sm:text-[48px] md:text-[72px] lg:text-[104px]">Interiors delivered</span>
-            <span className="block text-[38px] sm:text-[48px] lg:text-[104px]">on programme</span>
-            <span className="block text-[48px] text-[var(--meta)] lg:text-[104px]">
-              for{" "}
-              <span
-                key={HERO_WORDS[wordIdx]}
-                className="inline-block text-[var(--red)] animate-[heroSlide_0.6s_ease-out]"
-              >
-                {HERO_WORDS[wordIdx]}
-              </span>
-            </span>
+            Interiors delivered on time, by one team.
           </h1>
         </div>
 
-        <div className="col-span-12 flex flex-col justify-end gap-6 md:col-span-5 lg:col-span-4">
-          <p className="max-w-[38ch] font-body text-[15px] leading-[1.6] text-[var(--ink-soft)] lg:text-[16px]">
-            One accountable team for design, construction and furniture. No coordination gap between
-            the drawing and the site — that's why 60+ clients came back.
+        <div className="col-span-12 flex flex-col justify-end gap-5 md:col-span-5 lg:col-span-4">
+          <p className="max-w-[40ch] font-body text-[15px] leading-[1.6] text-[var(--ink-soft)] lg:text-[16px]">
+            Corporate, retail and residential interiors — designed, built and furnished under one
+            contract. No gap between the drawing and the site.
           </p>
-          <div className="flex flex-wrap items-center gap-5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
               href="#contact"
-              className="group inline-flex items-center gap-2 bg-[var(--ink)] px-7 py-4 font-body text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[var(--red)]"
+              className="group inline-flex items-center justify-center gap-2 bg-[var(--ink)] px-7 py-4 font-body text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[var(--red)]"
             >
-              <span>Get a scoped quote in 2 days</span>
-              <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+              <span>Get a free quote</span>
+              <span aria-hidden className="transition-transform group-hover:translate-x-1">
+                →
+              </span>
             </a>
             <a
-              href="#work"
-              className="font-body text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--ink)] underline decoration-1 underline-offset-[6px] hover:decoration-[var(--red)]"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 border border-[var(--ink)] px-7 py-4 font-body text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--ink)] transition-colors hover:bg-[var(--frame)]"
             >
-              Or see delivered work ↓
+              WhatsApp us
             </a>
           </div>
-
-          {/* Trust chips — visible reassurance next to the CTA */}
-          <ul className="mt-2 flex flex-wrap gap-2 font-body text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--ink)] sm:text-[11px]">
-            {[
-              "60+ returning clients",
-              "25 yrs · 15 countries",
-              "Fixed-fee · Open-book BOQ",
-              "2-day proposal · No obligation",
-            ].map((chip) => (
-              <li
-                key={chip}
-                className="border border-[var(--hairline)] px-3 py-1.5 text-[var(--ink-soft)]"
-              >
-                {chip}
-              </li>
-            ))}
-          </ul>
+          <p className="font-body text-[11px] uppercase tracking-[0.14em] text-[var(--meta)]">
+            Scoped proposal in 2 working days · No obligation
+          </p>
         </div>
       </div>
 
-      {/* Proof strip directly under hero */}
-      <ProofStrip />
-
-      <div className="mt-8 aspect-[4/3] overflow-hidden sm:mt-10 sm:aspect-[16/9]">
+      <div className="aspect-[4/3] overflow-hidden bg-[var(--frame)] sm:aspect-[16/9] lg:aspect-[21/9]">
         <img
           src={HOME_LCP_IMG}
           alt="Airliquide HQ interior by YRD — New Cairo"
           width={1920}
           height={1080}
-          className="block size-full object-cover transition-transform duration-[1400ms] ease-out hover:scale-[1.02]"
+          className="block size-full object-cover"
           loading="eager"
           fetchPriority="high"
           decoding="async"
         />
       </div>
-      <div className="mt-5 flex flex-col justify-between gap-2 font-body text-[11px] uppercase tracking-[0.14em] text-[var(--meta)] md:flex-row">
+      <div className="mt-4 flex flex-col justify-between gap-1 font-body text-[11px] uppercase tracking-[0.14em] text-[var(--meta)] md:flex-row">
         <span>
-          Featured · Y-023 <span className="text-[var(--ink)]">Airliquide HQ</span> · Delivered 3 weeks early
+          Y-023 <span className="text-[var(--ink)]">Airliquide HQ</span> · Delivered 3 weeks early
         </span>
         <span>New Cairo · 1,350 m² · 2023</span>
+      </div>
+
+      <div className="mt-8 sm:mt-10">
+        <ProofStrip />
       </div>
     </section>
   );
@@ -555,7 +524,7 @@ function ProofStat({
 function ProofStrip() {
   const { ref, seen } = useReveal<HTMLDivElement>();
   const stats = [
-    { n: 25, suffix: "+", label: "Years in practice" },
+    { n: 30, suffix: "", label: "Years in practice" },
     { n: 120, suffix: "k m²", label: "Delivered" },
     { n: 15, suffix: "+", label: "Countries" },
     { n: 60, suffix: "+", label: "Repeat clients" },
@@ -573,14 +542,13 @@ function ProofStrip() {
           suffix={s.suffix}
           label={s.label}
           active={seen}
-          accent={i === 0}
+          accent={false}
           bordered={i > 0}
         />
       ))}
     </div>
   );
 }
-
 
 function ClientsMarquee() {
   const durationSec = Math.max(20, CLIENTS.length * 3.5);
@@ -590,7 +558,10 @@ function ClientsMarquee() {
       aria-labelledby="clients-title"
     >
       <div className="mb-10 flex items-baseline justify-between px-5 sm:px-8 lg:px-20">
-        <p id="clients-title" className="font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--meta)]">
+        <p
+          id="clients-title"
+          className="font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--meta)]"
+        >
           <span className="text-[var(--red)]">◆</span>
           <span className="ml-3">Trusted by 60+ brands since 1996</span>
         </p>
@@ -602,7 +573,8 @@ function ClientsMarquee() {
         className="group relative overflow-hidden border-y border-[var(--hairline)]"
         style={{
           maskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
-          WebkitMaskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+          WebkitMaskImage:
+            "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
         }}
       >
         <div
@@ -659,7 +631,10 @@ function ProblemSolution() {
                   "Handover delays average 4–8 weeks.",
                 ].map((t) => (
                   <li key={t} className="flex gap-3">
-                    <span className="mt-[10px] block h-[1px] w-3 shrink-0 bg-[var(--meta)]" aria-hidden />
+                    <span
+                      className="mt-[10px] block h-[1px] w-3 shrink-0 bg-[var(--meta)]"
+                      aria-hidden
+                    />
                     <span>{t}</span>
                   </li>
                 ))}
@@ -677,7 +652,10 @@ function ProblemSolution() {
                   "60+ clients came back. Ask for their numbers.",
                 ].map((t) => (
                   <li key={t} className="flex gap-3">
-                    <span className="mt-[10px] block h-[1px] w-3 shrink-0 bg-[var(--red)]" aria-hidden />
+                    <span
+                      className="mt-[10px] block h-[1px] w-3 shrink-0 bg-[var(--red)]"
+                      aria-hidden
+                    />
                     <span>{t}</span>
                   </li>
                 ))}
@@ -761,7 +739,9 @@ function FeaturedCase() {
             className="group mt-10 inline-flex items-center gap-3 self-start bg-[var(--ink)] px-7 py-4 font-body text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[var(--red)]"
           >
             <span>Request a similar walk-through</span>
-            <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+            <span aria-hidden className="transition-transform group-hover:translate-x-1">
+              →
+            </span>
           </a>
         </div>
       </div>
@@ -771,19 +751,20 @@ function FeaturedCase() {
 
 // Curated best-of for the home page. Full archive lives on /corporate, /commercial, /residential.
 const HOME_FEATURED_CODES = ["Y-023", "Y-022", "Y-021", "Y-017", "Y-022d", "Y-025"];
-const HOME_FEATURED = HOME_FEATURED_CODES
-  .map((code, i) => {
-    const p = PROJECTS.find((x) => x.code === code);
-    return p ? { ...p, col: (i % 3) as 0 | 1 | 2 } : null;
-  })
-  .filter((p): p is NonNullable<typeof p> => p !== null);
+const HOME_FEATURED = HOME_FEATURED_CODES.map((code, i) => {
+  const p = PROJECTS.find((x) => x.code === code);
+  return p ? { ...p, col: (i % 3) as 0 | 1 | 2 } : null;
+}).filter((p): p is NonNullable<typeof p> => p !== null);
 
 function Work() {
   const [filter, setFilter] = useState<string>("All");
   const filters = ["All", "Corporate", "Commercial", "Residential"];
   const shown = filter === "All" ? HOME_FEATURED : HOME_FEATURED.filter((p) => p.sector === filter);
   return (
-    <section id="work" className="border-t border-[var(--hairline)] px-5 pt-14 pb-20 sm:px-8 sm:pt-20 sm:pb-24 lg:px-20 lg:pt-24 lg:pb-32">
+    <section
+      id="work"
+      className="border-t border-[var(--hairline)] px-5 pt-14 pb-20 sm:px-8 sm:pt-20 sm:pb-24 lg:px-20 lg:pt-24 lg:pb-32"
+    >
       <div className="mb-16 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
         <div>
           <p className="mb-6 font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--meta)]">
@@ -794,7 +775,11 @@ function Work() {
             Delivered, not rendered.
           </h2>
         </div>
-        <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects">
+        <div
+          className="flex flex-wrap items-center gap-2"
+          role="tablist"
+          aria-label="Filter projects"
+        >
           {filters.map((f) => (
             <button
               key={f}
@@ -873,14 +858,19 @@ function Work() {
 
 function Process() {
   return (
-    <section id="process" className="border-t border-[var(--hairline)] px-5 py-14 sm:px-8 sm:py-20 lg:px-20 lg:py-24">
+    <section
+      id="process"
+      className="border-t border-[var(--hairline)] px-5 py-14 sm:px-8 sm:py-20 lg:px-20 lg:py-24"
+    >
       <div className="mb-16 grid [grid-template-columns:repeat(12,minmax(0,1fr))] gap-x-2 gap-y-8 sm:gap-8">
         <p className="col-span-12 font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--meta)] lg:col-span-3">
           <span className="text-[var(--red)]">◆</span>
           <span className="ml-3">How we work</span>
         </p>
         <h2 className="col-span-12 font-display text-[28px] font-bold leading-[1.0] tracking-[-0.03em] text-[var(--ink)] sm:text-[36px] lg:col-span-9 lg:text-[64px]">
-          Three phases,<br />one signature.
+          Three phases,
+          <br />
+          one signature.
         </h2>
       </div>
       <div className="grid grid-cols-1 gap-0 border-t border-[var(--hairline)] md:grid-cols-3">
@@ -914,14 +904,19 @@ function Process() {
 
 function Services() {
   return (
-    <section id="services" className="border-t border-[var(--hairline)] px-5 py-14 sm:px-8 sm:py-20 lg:px-20 lg:py-24">
+    <section
+      id="services"
+      className="border-t border-[var(--hairline)] px-5 py-14 sm:px-8 sm:py-20 lg:px-20 lg:py-24"
+    >
       <p className="mb-10 font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--meta)]">
         <span className="text-[var(--red)]">◆</span>
         <span className="ml-3">Practice</span>
       </p>
       <div className="grid [grid-template-columns:repeat(12,minmax(0,1fr))] gap-x-2 gap-y-10 sm:gap-10">
         <h2 className="col-span-12 font-display text-[32px] font-bold leading-[1.0] tracking-[-0.03em] text-[var(--ink)] sm:text-[40px] md:col-span-5 md:text-[52px] lg:col-span-5 lg:text-[64px]">
-          Three disciplines.<br />One studio.
+          Three disciplines.
+          <br />
+          One studio.
         </h2>
         <div className="col-span-12 md:col-span-7">
           {SERVICES.map((s, i) => (
@@ -1009,8 +1004,8 @@ function FaqSection() {
             The questions clients actually ask.
           </h2>
           <p className="mt-6 max-w-[38ch] font-body text-[14px] leading-[1.6] text-[var(--ink-soft)]">
-            Still have doubts? Send the brief — the proposal is scoped, fixed-fee, and yours to
-            keep whether you sign or not.
+            Still have doubts? Send the brief — the proposal is scoped, fixed-fee, and yours to keep
+            whether you sign or not.
           </p>
         </div>
         <div className="col-span-12 md:col-span-7 lg:col-span-8">
@@ -1062,6 +1057,7 @@ function openLeadEmail(email: string, form: HTMLFormElement) {
   const body = [
     `Email: ${email}`,
     `Name: ${String(formValues.get("name") || "—")}`,
+    `Phone: ${String(formValues.get("phone") || "—")}`,
     `Company: ${String(formValues.get("company") || "—")}`,
     `Location: ${String(formValues.get("location") || "—")}`,
     `Area: ${String(formValues.get("area") || "—")}`,
@@ -1078,9 +1074,13 @@ function openLeadEmail(email: string, form: HTMLFormElement) {
 function LeadForm() {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [email, setEmail] = useState("");
+  const [sentViaSheets, setSentViaSheets] = useState(false);
 
   return (
-    <section id="contact" className="relative overflow-hidden border-t border-[var(--hairline)] bg-[var(--ink)] px-5 py-14 text-white sm:px-8 sm:py-20 lg:px-20 lg:py-24">
+    <section
+      id="contact"
+      className="relative overflow-hidden border-t border-[var(--hairline)] bg-[var(--ink)] px-5 py-14 text-white sm:px-8 sm:py-20 lg:px-20 lg:py-24"
+    >
       {/* huge red word backdrop */}
       <div
         aria-hidden
@@ -1125,11 +1125,12 @@ function LeadForm() {
                 Received
               </div>
               <div className="mt-4 font-display text-[32px] font-bold leading-[1.05] tracking-[-0.02em] lg:text-[44px]">
-                Your email draft is ready.
+                {sentViaSheets ? "Brief received." : "Your email draft is ready."}
               </div>
               <p className="mt-4 max-w-[46ch] font-body text-[14px] leading-[1.6] text-white/70">
-                Your brief was prepared for quote@yr-d.com. Send the email from your mail app and
-                we'll reply within 2 working days.
+                {sentViaSheets
+                  ? "Thank you. A YRD project lead will contact you within 2 working days with a scoped proposal."
+                  : "Your brief was prepared for quote@yr-d.com. Send the email from your mail app and we'll reply within 2 working days."}
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <a
@@ -1151,10 +1152,29 @@ function LeadForm() {
               onSubmit={(e) => {
                 e.preventDefault();
                 if (step === 1) {
+                  // Capture the email now so an abandoned step 2 is still a lead.
+                  submitLead("site-home-step1", { email }).catch(() => {});
                   setStep(2);
                   return;
                 }
-                openLeadEmail(email, e.currentTarget);
+                const form = e.currentTarget;
+                const v = new FormData(form);
+                const get = (k: string) => String(v.get(k) || "");
+                submitLead("site-home", {
+                  email,
+                  name: get("name"),
+                  phone: get("phone"),
+                  company: get("company"),
+                  location: get("location"),
+                  area: get("area"),
+                  projectType: get("type"),
+                  message: get("brief"),
+                })
+                  .then((sent) => {
+                    if (!sent) openLeadEmail(email, form);
+                    setSentViaSheets(sent);
+                  })
+                  .catch(() => openLeadEmail(email, form));
                 setStep(3);
               }}
               className="border border-white/20 bg-white/[0.03] p-6 sm:p-8 lg:p-12"
@@ -1203,6 +1223,12 @@ function LeadForm() {
                   <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                     {[
                       { label: "Name", type: "text", ph: "Your name", name: "name" },
+                      {
+                        label: "Phone / WhatsApp",
+                        type: "tel",
+                        ph: "+20 10 0000 0000",
+                        name: "phone",
+                      },
                       { label: "Company", type: "text", ph: "Company", name: "company" },
                       { label: "Location", type: "text", ph: "City, country", name: "location" },
                       { label: "Area (m²)", type: "text", ph: "Approx.", name: "area" },
@@ -1215,7 +1241,15 @@ function LeadForm() {
                           id={`f-${f.name}`}
                           name={f.name}
                           type={f.type}
-                          autoComplete={f.name === "name" ? "name" : f.name === "company" ? "organization" : "off"}
+                          autoComplete={
+                            f.name === "name"
+                              ? "name"
+                              : f.name === "phone"
+                                ? "tel"
+                                : f.name === "company"
+                                  ? "organization"
+                                  : "off"
+                          }
                           placeholder={f.ph}
                           className="w-full border-0 border-b border-white bg-transparent py-3 font-body text-[15px] text-white placeholder:text-white/40 focus:border-b-2 focus:border-[var(--red)] focus:outline-none"
                         />
@@ -1270,7 +1304,6 @@ function LeadForm() {
   );
 }
 
-
 /* ─────────────────────────  PAGE  ───────────────────────── */
 
 function Index() {
@@ -1278,7 +1311,7 @@ function Index() {
     <div className="min-h-screen overflow-x-clip bg-[var(--frame)] p-2 pb-24 sm:p-4 md:p-8 md:pb-8 lg:p-10">
       <div className="mx-auto max-w-[1360px] overflow-x-clip bg-[var(--paper)]">
         <AnnouncementBar />
-        <SiteHeader tagline="we think corporate" />
+        <SiteHeader tagline="Cairo since 1996" />
         <main>
           <Hero />
           <ClientsMarquee />

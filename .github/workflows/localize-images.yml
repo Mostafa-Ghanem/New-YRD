@@ -1,0 +1,31 @@
+name: Localize images
+
+# Downloads every remote image (Lovable CDN + old yr-d.com WordPress uploads) into
+# public/images and rewrites references, so the site owns all of its media.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/localize-images.mjs"
+      - ".github/workflows/localize-images.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  localize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/localize-images.mjs
+      - name: Commit localized images
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "Nothing to commit"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images src
+          git commit -m "chore: localize remote images into public/images"
+          git push

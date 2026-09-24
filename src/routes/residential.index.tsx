@@ -480,7 +480,7 @@ function ResidentialPage() {
         <SiteHeader
           activeLabel="Residential"
           activeStyle="border"
-          tagline="we think residential"
+          tagline="Residential interiors"
         />
         <main>
           <PageHero />

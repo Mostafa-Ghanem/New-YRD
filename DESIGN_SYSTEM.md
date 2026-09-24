@@ -1,187 +1,103 @@
-# YRD — Swiss Editorial Architecture Design System
+# YRD: Editorial Architecture Design System
 
-> **100% Comprehensive Design System Specification**  
-> **Brand & Architecture Style:** Swiss Editorial / International Typographic Style  
-> **Core Principle:** Sharp structure, strict grid alignment, stark contrast, zero rounded corners (`0px`), and a single crimson accent color.
-
----
-
-## 1. Architectural Philosophy & Principles
-
-### 1.1 Design Philosophy
-The YRD Design System is built upon the **International Typographic Style (Swiss Style)** adapted for modern high-end architectural web experiences. It prioritizes clarity, structural hierarchy, mathematical grid rhythm, and precise typography over decorative ornament.
-
-### 1.2 Core Rules (Non-Negotiables)
-1. **Zero Border Radius (`radius: 0px`)**: Every card, button, container, input, modal, and badge features strictly right-angled (`0px`) corners to reflect architectural precision.
-2. **Single Accent Rule**: The palette employs strictly **one primary accent color** (`#c1272d` Crimson Red). Never introduce a secondary or third accent color.
-3. **Hairline Precision**: Dividers and structural borders use crisp 1px solid lines (`--hairline: #111111`) to define layout regions like architectural blueprints.
-4. **Editorial Typography**: Headings use **Archivo** for heavy structural weight and display impact; body text uses **Inter** for neutral, pristine readability.
+> **Brand:** YR-D (YRD), interior design & build, Cairo since 1996. Tagline: *we think corporate*.
+> **Style reference:** a calm, editorial architecture portfolio: white page on a light grey frame, large
+> sentence-case titles, photography at full width, small uppercase meta labels, one red accent.
+> **Applies to:** the website (`New-YRD`) and the interior landing page (`yrd-interior-landing`).
 
 ---
 
-## 2. Color Palette & Design Tokens
+## 1. Principles
 
-### 2.1 Brand & Surface Tokens
+1. **Photography first.** Images carry the page. Big, uncropped by UI chrome, no overlays except where text must sit on an image.
+2. **Sentence-case titles.** Headings are bold, tight and written in sentence case ("Interiors delivered on time.", "Tesla House"). Never uppercase a heading.
+3. **Uppercase only for meta.** Eyebrows, labels, project codes, stats captions and button text are small, uppercase and widely tracked.
+4. **Soft hairlines.** Dividers are 1px light grey (`--hairline: #d9d9d9`). Black 1px borders are reserved for buttons and focused form fields.
+5. **One accent.** Crimson red `#c1272d` is the only accent (from the YRD logo). The softer `#cd4a45` is used only for large red surfaces (mobile menu, final CTA band) with ink text.
+6. **Zero radius.** Every card, button, input, image and badge is square (`0px`).
+7. **No decoration.** No soft shadows, blur/glass effects, gradients, pastel badges or secondary accent colours.
 
-| Token Name | CSS Variable | Hex / Value | Usage & Description |
+---
+
+## 2. Tokens
+
+| Token | Variable | Value | Use |
 | :--- | :--- | :--- | :--- |
-| **Paper** | `--paper` | `#ffffff` | Primary background, content cards, clean canvas |
-| **Frame** | `--frame` | `#ededee` | Outer layout backdrop, structural frame, subtle container tint |
-| **Ink** | `--ink` | `#111111` | Primary text, heavy headings, main 1px borders, primary buttons |
-| **Ink Soft** | `--ink-soft` | `#555555` | Secondary copy, subheadings, muted descriptions |
-| **Meta** | `--meta` | `#8a8a8a` | Metadata labels, project dates, serial numbers, captions |
-| **Red Accent** | `--red` | `#c1272d` | Active nav indicators, primary CTA highlights, selection fill |
-| **Red Menu** | `--red-menu` | `#cd4a45` | Mobile overlay menu accent & state highlights |
-| **Hairline** | `--hairline` | `#111111` | Architectural 1px grid divider lines |
+| Paper | `--paper` | `#ffffff` | Page and card background |
+| Frame | `--frame` | `#ededee` | Outer backdrop around the page, image placeholders, subtle fills |
+| Ink | `--ink` | `#111111` | Text, primary buttons, dark sections |
+| Ink soft | `--ink-soft` | `#555555` | Body copy, descriptions |
+| Meta | `--meta` | `#8a8a8a` | Labels, dates, captions, project codes |
+| Hairline | `--hairline` | `#d9d9d9` | 1px dividers and card borders |
+| Red | `--red` | `#c1272d` | Active nav, hover, key numbers, selection |
+| Red menu | `--red-menu` | `#cd4a45` | Large red surfaces with ink text; red text on dark backgrounds |
 
-### 2.2 Shadcn Semantic Mapping
+Shadcn mapping: `--border` = `--hairline`, `--input` / `--ring` / `--primary` = `--ink`, `--accent` = `--red`.
 
-```css
-:root {
-  --radius: 0px;
-
-  /* YRD Brand Tokens */
-  --paper: #ffffff;
-  --frame: #ededee;
-  --ink: #111111;
-  --ink-soft: #555555;
-  --meta: #8a8a8a;
-  --red: #c1272d;
-  --red-menu: #cd4a45;
-  --hairline: #111111;
-
-  /* Mapped UI Tokens */
-  --background: var(--paper);
-  --foreground: var(--ink);
-  --card: var(--paper);
-  --card-foreground: var(--ink);
-  --popover: var(--paper);
-  --popover-foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: var(--paper);
-  --secondary: var(--frame);
-  --secondary-foreground: var(--ink);
-  --muted: var(--frame);
-  --muted-foreground: var(--ink-soft);
-  --accent: var(--red);
-  --accent-foreground: var(--paper);
-  --destructive: var(--red);
-  --destructive-foreground: var(--paper);
-  --border: var(--ink);
-  --input: var(--ink);
-  --ring: var(--ink);
-}
-```
+Logo: `public/images/yrd-logo.webp` (grey mark + "YRD" + red "we think corporate"). Do not recolour it and
+do not repeat "we think corporate" as text next to it.
 
 ---
 
-## 3. Typography System
+## 3. Typography
 
-### 3.1 Font Families
-- **Display Font (`--font-display`):** `Archivo`, `ui-sans-serif`, `system-ui`, `sans-serif`
-- **Body Font (`--font-body`):** `Inter`, `ui-sans-serif`, `system-ui`, `sans-serif`
+| Role | Font | Style |
+| :--- | :--- | :--- |
+| Display / headings | Archivo, 600–800 | Sentence case, `leading-[0.95–1.05]`, `tracking-[-0.03em]` |
+| Body | Inter, 400–500 | 15–16px, `leading-[1.6]`, colour `--ink-soft` |
+| Meta / labels / buttons | Inter, 600 | 10–12px, uppercase, `tracking-[0.14em]`, colour `--meta` (labels) or `--ink` |
+| Big numbers | Archivo, 700 | e.g. "60k+" stats; red only for one highlighted figure |
 
-### 3.2 Typographic Hierarchy & Scale
-
-| Style Level | Class / Utility | Font Family | Size / Leading | Weight / Tracking | Usage |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Hero Title** | `text-5xl md:text-7xl font-display` | Archivo | `4.5rem / 1.0` | Heavy (`font-bold`), Uppercase | Main Landing & Section Headers |
-| **Section H1** | `text-3xl md:text-4xl font-display` | Archivo | `2.25rem / 1.1` | Bold (`font-semibold`), Uppercase | Page titles, Featured projects |
-| **Subsection H2**| `text-xl md:text-2xl font-display` | Archivo | `1.5rem / 1.2` | Medium (`font-medium`), Uppercase | Card headers, Spec categories |
-| **Body Large** | `text-lg font-body` | Inter | `1.125rem / 1.6` | Regular (`font-normal`) | Lead intro paragraphs |
-| **Body Base** | `text-base font-body` | Inter | `1.0rem / 1.5` | Regular (`font-normal`) | Main article body, descriptions |
-| **Caption / Meta**| `text-xs md:text-sm font-body` | Inter | `0.875rem / 1.4` | Monospace/Tracking (`tracking-widest`), Uppercase | Metadata, dates, project stats |
+Hero title scale: `text-[40px] sm:text-[56px] md:text-[64px] lg:text-[88px]`, max ~14ch.
 
 ---
 
-## 4. Spacing, Layout & Grid System
+## 4. Layout
 
-### 4.1 Border Radius Token Table (Strictly 0px)
-```css
---radius-sm: 0px;
---radius-md: 0px;
---radius-lg: 0px;
---radius-xl: 0px;
---radius-2xl: 0px;
---radius-3xl: 0px;
---radius-4xl: 0px;
-```
-
-### 4.2 Layout Grid & Framing
-- **Outer Page Canvas:** Framed with `--frame` (`#ededee`) background.
-- **Main Container:** Centered page body with solid `#111111` 1px border lines surrounding content modules.
-- **Editorial Columns:** 12-column grid system for desktop layout, collapsing cleanly into single-column architectural stack on mobile.
+- **Frame:** `bg-frame` canvas with a centred `bg-paper` page (`max-w-[1360px]`), padding `p-2 sm:p-4 md:p-8 lg:p-10`.
+- **Gutters:** `px-5 sm:px-8 lg:px-20`.
+- **Grid:** 12 columns on desktop; titles left (7–8 cols), supporting copy + CTA right (4–5 cols).
+- **Project grid:** 3 staggered columns (puzzle), each card = image + row with code (`Y-023`), area (`1,350 m²`) and location.
+- **Project detail:** meta label → big title left, pull-quote right → full-bleed image.
 
 ---
 
-## 5. UI Components & Patterns
+## 5. Components
 
-### 5.1 Navigation Header (`SiteHeader`)
-- **Structure:** Sticky top bar with 1px bottom border (`border-b border-ink`).
-- **Brand Mark:** "YRD" bold display logo.
-- **Navigation Links:** Horizontal list with red underline indicator (`bg-red`) for active route.
-- **CTA Action:** Sharp rectangular button with invert hover effect (Black fill $\rightarrow$ Red hover fill).
-
-### 5.2 Navigation Footer (`SiteFooter` & `CompactFooter`)
-- **Rich Footer (4-Column):**
-  - Col 1: Studio Identity & Tagline ("We think corporate / residential / commercial...")
-  - Col 2: Navigation Links
-  - Col 3: Practice Locations & Contact Info (Email, Phone, WhatsApp)
-  - Col 4: Legal & Copyright
-- **Compact Footer:** Single-line minimalist footer for dedicated utility pages (`/about`, `/contact`, `/estimate`).
-
-### 5.3 Mobile Navigation (`MobileMenu` & `StickyMobileCTA`)
-- **Mobile Menu:** Fullscreen architectural curtain menu with bold uppercase navigation links and red accent highlighting.
-- **Sticky Mobile CTA:** Bottom fixed bar with quick contact and quote estimation triggers.
-
-### 5.4 Project Cards & Image Galleries
-- **Grid Layout:** High-resolution architectural photography paired with mono-spaced meta labels.
-- **Hover State:** Subtle opacity transition + metadata highlight. Zero rounded corners on image frames.
+| Component | Classes |
+| :--- | :--- |
+| Primary button | `bg-ink text-paper hover:bg-red px-7 py-4 text-[12px] font-semibold uppercase tracking-[0.14em]` |
+| Secondary button | `border border-ink text-ink hover:bg-frame px-7 py-4 text-[12px] font-semibold uppercase tracking-[0.14em]` |
+| Input | `bg-transparent border-0 border-b border-ink focus:border-red py-3 text-[15px]` |
+| Card | `bg-paper border border-hairline` (or no border, image + caption only) |
+| Divider | `border-t border-hairline` |
+| Meta label | `text-[11px] uppercase tracking-[0.14em] text-meta` |
+| Active nav | `text-ink` + 2px red underline |
+| Mobile menu | Full-screen `bg-red-menu`, large sentence-case links in ink with arrows (↗ → ↘), thin ink dividers |
 
 ---
 
-## 6. Motion & Animations
+## 6. Conversion (CRO) rules
 
-### 6.1 Keyframes
-
-#### Marquee Ticker (`@keyframes marquee`)
-Continuous horizontal sliding ticker for client rosters, press mentions, and architectural awards.
-```css
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-```
-
-#### Hero Entrance (`@keyframes heroSlide`)
-Editorial subtle lift and fade animation upon initial page load.
-```css
-@keyframes heroSlide {
-  from { opacity: 0; transform: translateY(0.3em); }
-  to { opacity: 1; transform: translateY(0); }
-}
-```
-
-### 6.2 Text Selection Highlight
-```css
-::selection {
-  background: var(--red); /* #c1272d */
-  color: var(--paper);    /* #ffffff */
-}
-```
+- **Above the fold** must show: what YRD does (headline), for whom (sub-copy), a primary CTA
+  ("Get a free quote") and WhatsApp as the secondary CTA, plus one line of risk reversal
+  ("Scoped proposal in 2 working days · No obligation"). The hero image should begin above the fold.
+- No fake scarcity or dated claims ("2 slots left", "Q2 2026"). Numbers must agree everywhere:
+  **since 1996 = 30 years**, 60+ repeat clients, 120k m², 15+ countries.
+- Forms: phone/WhatsApp is required, email second. All forms post to Google Sheets through
+  `src/lib/lead.ts` (site) or `SHEETS_ENDPOINT` (landing). See `integrations/google-sheets/README.md`.
+- Sticky mobile bar: primary quote CTA + WhatsApp.
 
 ---
 
-## 7. Code Implementation Guidelines
+## 7. Motion
 
-### 7.1 Class Naming & Utility Best Practices
-- Always use utility classes mapped to CSS custom properties:
-  - Font Display: `font-display`
-  - Font Body: `font-body`
-  - Structural Borders: `border border-ink` or `border-b border-ink`
-  - Backgrounds: `bg-paper` or `bg-frame`
-  - Accent Color: `text-red` or `bg-red`
+- `marquee` for client logos (pauses on hover, disabled with `prefers-reduced-motion`).
+- `heroSlide` for a subtle entrance only. Never rotate or swap words in headlines.
+- Image hover: at most `scale-[1.02–1.05]`, 500ms+.
 
----
+## 8. Assets
 
-*YRD Swiss Editorial Architecture — Official Design System Document*
+All images live in `public/images` (site) or `assets/` (landing). Never hot-link the Lovable CDN or the
+old WordPress uploads. Run `node scripts/localize-images.mjs` (or the *Localize images* GitHub Action)
+after adding remote URLs.

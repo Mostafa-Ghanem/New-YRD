@@ -579,7 +579,7 @@ function CommercialPage() {
         <SiteHeader
           activeLabel="Commercial"
           activeStyle="border"
-          tagline="we think commercial"
+          tagline="Commercial interiors"
         />
         <main>
           <PageHero />

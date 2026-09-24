@@ -30,7 +30,7 @@ export function StickyMobileCTA({
           aria-label={`Contact us on WhatsApp ${CONTACTS.whatsapp.display}`}
           className="flex shrink-0 items-center justify-center gap-2 border border-[var(--hairline)] bg-[var(--paper)] px-4 py-3 font-body text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--ink)] sm:py-4"
         >
-          <span>Contact</span>
+          <span>WhatsApp</span>
         </a>
       </div>
     </div>

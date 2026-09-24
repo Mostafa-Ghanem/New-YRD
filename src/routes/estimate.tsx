@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
+import { submitLead } from "@/lib/lead";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteShell } from "@/components/site-shell";
@@ -44,7 +45,11 @@ const LOCATIONS: { id: string; label: string; mult: number }[] = [
 
 const PROJECT_TYPES: { id: string; label: string; sub: string }[] = [
   { id: "corporate", label: "Corporate / Office", sub: "HQs, workspaces, executive floors" },
-  { id: "commercial", label: "Commercial / Retail", sub: "Stores, showrooms, F&B, brand roll-outs" },
+  {
+    id: "commercial",
+    label: "Commercial / Retail",
+    sub: "Stores, showrooms, F&B, brand roll-outs",
+  },
   { id: "residential", label: "Residential", sub: "Villas, apartments, penthouses" },
   { id: "hospitality", label: "Hospitality", sub: "Hotels, resorts, clinics" },
 ];
@@ -114,7 +119,6 @@ export const Route = createFileRoute("/estimate")({
 
 /* ─── HEADER / FOOTER moved to shared components ─── */
 
-
 /* ─── STATE ─── */
 type Brief = {
   projectType: string;
@@ -174,8 +178,7 @@ function EstimatePage() {
     }
   }, [step, brief]);
 
-  const set = <K extends keyof Brief>(k: K, v: Brief[K]) =>
-    setBrief((b) => ({ ...b, [k]: v }));
+  const set = <K extends keyof Brief>(k: K, v: Brief[K]) => setBrief((b) => ({ ...b, [k]: v }));
 
   return (
     <SiteShell>
@@ -185,7 +188,14 @@ function EstimatePage() {
       />
 
       {submitted ? (
-        <ResultView brief={brief} onReset={() => { setBrief(EMPTY); setStep(0); setSubmitted(false); }} />
+        <ResultView
+          brief={brief}
+          onReset={() => {
+            setBrief(EMPTY);
+            setStep(0);
+            setSubmitted(false);
+          }}
+        />
       ) : (
         <Wizard
           step={step}
@@ -193,7 +203,22 @@ function EstimatePage() {
           brief={brief}
           set={set}
           canProceed={canProceed}
-          onNext={() => (step < totalSteps - 1 ? setStep(step + 1) : setSubmitted(true))}
+          onNext={() => {
+            if (step < totalSteps - 1) return setStep(step + 1);
+            submitLead("site-estimate", {
+              name: brief.name,
+              email: brief.email,
+              phone: brief.phone,
+              company: brief.company,
+              projectType: brief.projectType,
+              area: brief.area,
+              location: brief.location,
+              tier: brief.tier,
+              timeline: brief.timeline,
+              message: brief.notes,
+            }).catch((err) => console.error(err));
+            setSubmitted(true);
+          }}
           onBack={() => setStep(Math.max(0, step - 1))}
         />
       )}
@@ -204,7 +229,13 @@ function EstimatePage() {
 
 /* ─── WIZARD SHELL ─── */
 function Wizard({
-  step, totalSteps, brief, set, canProceed, onNext, onBack,
+  step,
+  totalSteps,
+  brief,
+  set,
+  canProceed,
+  onNext,
+  onBack,
 }: {
   step: number;
   totalSteps: number;
@@ -229,31 +260,47 @@ function Wizard({
         />
         <div className="relative">
           <p className="font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">
-            <span className="mr-3 inline-block h-[1px] w-8 translate-y-[-4px] bg-[var(--red)] align-middle" aria-hidden />
+            <span
+              className="mr-3 inline-block h-[1px] w-8 translate-y-[-4px] bg-[var(--red)] align-middle"
+              aria-hidden
+            />
             Project brief · Estimator
           </p>
           <h1 className="mt-6 font-display text-[44px] font-bold leading-[0.95] tracking-[-0.02em] xl:text-[64px]">
-            Six honest<br />
-            questions.<br />
+            Six honest
+            <br />
+            questions.
+            <br />
             <span className="text-[var(--red)]">One budget range.</span>
           </h1>
           <p className="mt-8 max-w-[42ch] text-[15px] leading-[1.75] text-white/75">
-            Not a magic quote. A grounded budget range based on 30 years of delivered fit-outs across
-            15+ countries — so you can plan realistically before we meet. The final figure is issued
-            after a site survey and detailed BOQ.
+            Not a magic quote. A grounded budget range based on 30 years of delivered fit-outs
+            across 15+ countries — so you can plan realistically before we meet. The final figure is
+            issued after a site survey and detailed BOQ.
           </p>
         </div>
         <ul className="relative mt-12 space-y-4 text-[13px] leading-[1.6] text-white/70">
           <li className="flex gap-3">
-            <span className="mt-[7px] block h-[6px] w-[6px] shrink-0 rounded-none bg-[var(--red)]" aria-hidden />
+            <span
+              className="mt-[7px] block h-[6px] w-[6px] shrink-0 rounded-none bg-[var(--red)]"
+              aria-hidden
+            />
             <span>Takes 2 minutes · no phone number required to see the range</span>
           </li>
           <li className="flex gap-3">
-            <span className="mt-[7px] block h-[6px] w-[6px] shrink-0 rounded-none bg-[var(--red)]" aria-hidden />
-            <span>Private — your brief is emailed only to a senior estimator, not stored publicly</span>
+            <span
+              className="mt-[7px] block h-[6px] w-[6px] shrink-0 rounded-none bg-[var(--red)]"
+              aria-hidden
+            />
+            <span>
+              Private — your brief is emailed only to a senior estimator, not stored publicly
+            </span>
           </li>
           <li className="flex gap-3">
-            <span className="mt-[7px] block h-[6px] w-[6px] shrink-0 rounded-none bg-[var(--red)]" aria-hidden />
+            <span
+              className="mt-[7px] block h-[6px] w-[6px] shrink-0 rounded-none bg-[var(--red)]"
+              aria-hidden
+            />
             <span>Scoped proposal + programme sent back within 2 working days</span>
           </li>
         </ul>
@@ -264,7 +311,9 @@ function Wizard({
         {/* Progress */}
         <div className="mb-10">
           <div className="mb-3 flex items-center justify-between font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--meta)]">
-            <span>Step {step + 1} / {totalSteps} · {STEP_LABELS[step]}</span>
+            <span>
+              Step {step + 1} / {totalSteps} · {STEP_LABELS[step]}
+            </span>
             <span>{Math.round(pct)}%</span>
           </div>
           <div className="h-[2px] w-full bg-[var(--hairline)]">
@@ -278,7 +327,11 @@ function Wizard({
               <li
                 key={l}
                 className={`font-body text-[10px] uppercase tracking-[0.14em] ${
-                  i === step ? "text-[var(--ink)]" : i < step ? "text-[var(--ink-soft)]" : "text-[var(--meta)]/60"
+                  i === step
+                    ? "text-[var(--ink)]"
+                    : i < step
+                      ? "text-[var(--ink-soft)]"
+                      : "text-[var(--meta)]/60"
                 }`}
               >
                 0{i + 1} · {l}
@@ -289,11 +342,17 @@ function Wizard({
 
         {/* Step content */}
         <div className="flex-1">
-          {step === 0 && <StepProjectType value={brief.projectType} onChange={(v) => set("projectType", v)} />}
+          {step === 0 && (
+            <StepProjectType value={brief.projectType} onChange={(v) => set("projectType", v)} />
+          )}
           {step === 1 && <StepArea value={brief.area} onChange={(v) => set("area", v)} />}
-          {step === 2 && <StepLocation value={brief.location} onChange={(v) => set("location", v)} />}
+          {step === 2 && (
+            <StepLocation value={brief.location} onChange={(v) => set("location", v)} />
+          )}
           {step === 3 && <StepTier value={brief.tier} onChange={(v) => set("tier", v)} />}
-          {step === 4 && <StepTimeline value={brief.timeline} onChange={(v) => set("timeline", v)} />}
+          {step === 4 && (
+            <StepTimeline value={brief.timeline} onChange={(v) => set("timeline", v)} />
+          )}
           {step === 5 && <StepContact brief={brief} set={set} />}
         </div>
 
@@ -314,7 +373,9 @@ function Wizard({
             className="group inline-flex items-center gap-2 bg-[var(--ink)] px-6 py-4 font-body text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[var(--red)] disabled:cursor-not-allowed disabled:bg-[var(--meta)] disabled:opacity-60"
           >
             {step === STEP_LABELS.length - 1 ? "Reveal my range" : "Continue"}
-            <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+            <span aria-hidden className="transition-transform group-hover:translate-x-1">
+              →
+            </span>
           </button>
         </div>
 
@@ -337,7 +398,9 @@ function StepHeading({ eyebrow, title, sub }: { eyebrow: string; title: string; 
       <h2 className="mt-3 font-display text-[28px] font-bold leading-[1.05] tracking-tight text-[var(--ink)] lg:text-[40px]">
         {title}
       </h2>
-      {sub && <p className="mt-4 max-w-[54ch] text-[15px] leading-[1.7] text-[var(--ink-soft)]">{sub}</p>}
+      {sub && (
+        <p className="mt-4 max-w-[54ch] text-[15px] leading-[1.7] text-[var(--ink-soft)]">{sub}</p>
+      )}
     </header>
   );
 }
@@ -358,11 +421,15 @@ function StepProjectType({ value, onChange }: { value: string; onChange: (v: str
                 : "border-[var(--hairline)] bg-[var(--paper)] hover:border-[var(--ink)]"
             }`}
           >
-            <span className={`font-body text-[11px] font-semibold uppercase tracking-[0.14em] ${value === p.id ? "text-[var(--red)]" : "text-[var(--red)]"}`}>
+            <span
+              className={`font-body text-[11px] font-semibold uppercase tracking-[0.14em] ${value === p.id ? "text-[var(--red)]" : "text-[var(--red)]"}`}
+            >
               0{PROJECT_TYPES.indexOf(p) + 1}
             </span>
             <h3 className="mt-2 font-display text-[20px] font-semibold leading-tight">{p.label}</h3>
-            <p className={`mt-2 text-[13px] leading-[1.6] ${value === p.id ? "text-white/70" : "text-[var(--ink-soft)]"}`}>
+            <p
+              className={`mt-2 text-[13px] leading-[1.6] ${value === p.id ? "text-white/70" : "text-[var(--ink-soft)]"}`}
+            >
               {p.sub}
             </p>
           </button>
@@ -443,7 +510,9 @@ function StepLocation({ value, onChange }: { value: string; onChange: (v: string
             <span className="font-display text-[16px] font-semibold text-[var(--ink)] lg:text-[18px]">
               {l.label}
             </span>
-            <span className={`block h-4 w-4 rounded-none border-2 ${value === l.id ? "border-[var(--red)] bg-[var(--red)]" : "border-[var(--hairline)]"}`} />
+            <span
+              className={`block h-4 w-4 rounded-none border-2 ${value === l.id ? "border-[var(--red)] bg-[var(--red)]" : "border-[var(--hairline)]"}`}
+            />
           </button>
         ))}
       </div>
@@ -474,16 +543,24 @@ function StepTier({ value, onChange }: { value: Tier | ""; onChange: (v: Tier) =
                   : "border border-[var(--hairline)] bg-[var(--paper)] text-[var(--ink)] hover:border-[var(--ink)]"
               }`}
             >
-              <span className={`font-body text-[11px] font-semibold uppercase tracking-[0.14em] ${active ? "text-[var(--red)]" : "text-[var(--red)]"}`}>
+              <span
+                className={`font-body text-[11px] font-semibold uppercase tracking-[0.14em] ${active ? "text-[var(--red)]" : "text-[var(--red)]"}`}
+              >
                 Tier · {t.label}
               </span>
-              <span className={`mt-3 font-display text-[22px] font-bold leading-tight ${active ? "" : ""}`}>
+              <span
+                className={`mt-3 font-display text-[22px] font-bold leading-tight ${active ? "" : ""}`}
+              >
                 {t.low.toLocaleString()}–{t.high.toLocaleString()}
-                <span className={`ml-1 font-body text-[11px] font-medium uppercase tracking-[0.14em] ${active ? "text-white/60" : "text-[var(--meta)]"}`}>
+                <span
+                  className={`ml-1 font-body text-[11px] font-medium uppercase tracking-[0.14em] ${active ? "text-white/60" : "text-[var(--meta)]"}`}
+                >
                   EGP / m²
                 </span>
               </span>
-              <p className={`mt-4 text-[13px] leading-[1.7] ${active ? "text-white/75" : "text-[var(--ink-soft)]"}`}>
+              <p
+                className={`mt-4 text-[13px] leading-[1.7] ${active ? "text-white/75" : "text-[var(--ink-soft)]"}`}
+              >
                 {t.desc}
               </p>
             </button>
@@ -514,12 +591,20 @@ function StepTimeline({ value, onChange }: { value: string; onChange: (v: string
                 : "border-[var(--hairline)] hover:border-[var(--ink)]"
             }`}
           >
-            <span className={`font-body text-[11px] font-semibold uppercase tracking-[0.14em] ${value === t.id ? "text-[var(--red)]" : "text-[var(--red)]"}`}>
+            <span
+              className={`font-body text-[11px] font-semibold uppercase tracking-[0.14em] ${value === t.id ? "text-[var(--red)]" : "text-[var(--red)]"}`}
+            >
               {t.mult < 1 ? "Save" : t.mult > 1 ? "Premium" : "Standard"}
             </span>
             <h3 className="mt-2 font-display text-[18px] font-semibold leading-tight">{t.label}</h3>
-            <p className={`mt-3 text-[12px] uppercase tracking-[0.14em] ${value === t.id ? "text-white/60" : "text-[var(--meta)]"}`}>
-              {t.mult === 1 ? "Baseline" : t.mult < 1 ? `−${Math.round((1 - t.mult) * 100)}%` : `+${Math.round((t.mult - 1) * 100)}%`}
+            <p
+              className={`mt-3 text-[12px] uppercase tracking-[0.14em] ${value === t.id ? "text-white/60" : "text-[var(--meta)]"}`}
+            >
+              {t.mult === 1
+                ? "Baseline"
+                : t.mult < 1
+                  ? `−${Math.round((1 - t.mult) * 100)}%`
+                  : `+${Math.round((t.mult - 1) * 100)}%`}
             </p>
           </button>
         ))}
@@ -529,7 +614,8 @@ function StepTimeline({ value, onChange }: { value: string; onChange: (v: string
 }
 
 function StepContact({
-  brief, set,
+  brief,
+  set,
 }: {
   brief: Brief;
   set: <K extends keyof Brief>(k: K, v: Brief[K]) => void;
@@ -542,10 +628,35 @@ function StepContact({
         sub="Your details go directly to a senior estimator. We reply within 2 working days with a scoped proposal, programme and reference case study."
       />
       <div className="grid gap-5 md:grid-cols-2">
-        <Field label="Full name *" value={brief.name} onChange={(v) => set("name", v)} placeholder="Your name" maxLength={80} />
-        <Field label="Company (optional)" value={brief.company} onChange={(v) => set("company", v)} placeholder="Company / organisation" maxLength={80} />
-        <Field label="Email *" type="email" value={brief.email} onChange={(v) => set("email", v)} placeholder="you@company.com" maxLength={120} />
-        <Field label="Phone / WhatsApp *" value={brief.phone} onChange={(v) => set("phone", v)} placeholder="+20 ..." maxLength={30} />
+        <Field
+          label="Full name *"
+          value={brief.name}
+          onChange={(v) => set("name", v)}
+          placeholder="Your name"
+          maxLength={80}
+        />
+        <Field
+          label="Company (optional)"
+          value={brief.company}
+          onChange={(v) => set("company", v)}
+          placeholder="Company / organisation"
+          maxLength={80}
+        />
+        <Field
+          label="Email *"
+          type="email"
+          value={brief.email}
+          onChange={(v) => set("email", v)}
+          placeholder="you@company.com"
+          maxLength={120}
+        />
+        <Field
+          label="Phone / WhatsApp *"
+          value={brief.phone}
+          onChange={(v) => set("phone", v)}
+          placeholder="+20 ..."
+          maxLength={30}
+        />
       </div>
       <label className="mt-5 block">
         <span className="mb-2 block font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--meta)]">
@@ -567,7 +678,12 @@ function StepContact({
 }
 
 function Field({
-  label, value, onChange, placeholder, type = "text", maxLength,
+  label,
+  value,
+  onChange,
+  placeholder,
+  type = "text",
+  maxLength,
 }: {
   label: string;
   value: string;
@@ -585,7 +701,15 @@ function Field({
         id={label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
         name={label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
         type={type}
-        autoComplete={type === "email" ? "email" : label.toLowerCase().includes("name") ? "name" : label.toLowerCase().includes("phone") ? "tel" : "organization"}
+        autoComplete={
+          type === "email"
+            ? "email"
+            : label.toLowerCase().includes("name")
+              ? "name"
+              : label.toLowerCase().includes("phone")
+                ? "tel"
+                : "organization"
+        }
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
@@ -622,7 +746,13 @@ function ResultView({ brief, onReset }: { brief: Brief; onReset: () => void }) {
   if (!r) {
     return (
       <section className="px-5 py-20 sm:px-8 lg:px-20">
-        <p className="text-[16px] text-[var(--ink)]">Missing inputs. <button onClick={onReset} className="underline">Start again</button>.</p>
+        <p className="text-[16px] text-[var(--ink)]">
+          Missing inputs.{" "}
+          <button onClick={onReset} className="underline">
+            Start again
+          </button>
+          .
+        </p>
       </section>
     );
   }
@@ -646,7 +776,9 @@ function ResultView({ brief, onReset }: { brief: Brief; onReset: () => void }) {
     `Phone: ${brief.phone}`,
     ``,
     brief.notes ? `Notes:\n${brief.notes}` : "",
-  ].filter(Boolean).join("\n");
+  ]
+    .filter(Boolean)
+    .join("\n");
 
   const mailto = `mailto:quote@yr-d.com?subject=${encodeURIComponent(`New project brief — ${brief.name}`)}&body=${encodeURIComponent(mailBody)}`;
 
@@ -654,10 +786,20 @@ function ResultView({ brief, onReset }: { brief: Brief; onReset: () => void }) {
     <section className="grid lg:min-h-[calc(100vh-88px)] lg:grid-cols-12">
       {/* Left — result headline */}
       <aside className="relative overflow-hidden bg-[var(--ink)] px-8 py-14 text-white lg:col-span-6 lg:px-16 lg:py-20">
-        <img src={HERO_IMG} alt="" aria-hidden loading="lazy" decoding="async" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.18] mix-blend-luminosity" />
+        <img
+          src={HERO_IMG}
+          alt=""
+          aria-hidden
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.18] mix-blend-luminosity"
+        />
         <div className="relative">
           <p className="font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">
-            <span className="mr-3 inline-block h-[1px] w-8 translate-y-[-4px] bg-[var(--red)] align-middle" aria-hidden />
+            <span
+              className="mr-3 inline-block h-[1px] w-8 translate-y-[-4px] bg-[var(--red)] align-middle"
+              aria-hidden
+            />
             Indicative budget range
           </p>
           <h1 className="mt-6 font-display text-[40px] font-bold leading-[0.95] tracking-[-0.02em] lg:text-[64px]">
@@ -667,27 +809,42 @@ function ResultView({ brief, onReset }: { brief: Brief; onReset: () => void }) {
             </span>
           </h1>
           <p className="mt-6 max-w-[46ch] text-[15px] leading-[1.75] text-white/80">
-            For a <strong className="text-white">{r.area} m²</strong> {brief.projectType.replace(/^\w/, c => c.toUpperCase())} project
-            in {r.loc.label} at the <strong className="text-[var(--red)]">{r.tier.label}</strong> tier.
-            Range spans typical low/high delivered outcomes on comparable YRD projects.
+            For a <strong className="text-white">{r.area} m²</strong>{" "}
+            {brief.projectType.replace(/^\w/, (c) => c.toUpperCase())} project in {r.loc.label} at
+            the <strong className="text-[var(--red)]">{r.tier.label}</strong> tier. Range spans
+            typical low/high delivered outcomes on comparable YRD projects.
           </p>
 
           <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-white/15 pt-8">
             <div>
-              <dt className="font-body text-[10px] uppercase tracking-[0.14em] text-white/50">Tier</dt>
+              <dt className="font-body text-[10px] uppercase tracking-[0.14em] text-white/50">
+                Tier
+              </dt>
               <dd className="mt-2 font-display text-[18px] font-semibold">{r.tier.label}</dd>
             </div>
             <div>
-              <dt className="font-body text-[10px] uppercase tracking-[0.14em] text-white/50">Area</dt>
-              <dd className="mt-2 font-display text-[18px] font-semibold">{r.area.toLocaleString()} m²</dd>
+              <dt className="font-body text-[10px] uppercase tracking-[0.14em] text-white/50">
+                Area
+              </dt>
+              <dd className="mt-2 font-display text-[18px] font-semibold">
+                {r.area.toLocaleString()} m²
+              </dd>
             </div>
             <div>
-              <dt className="font-body text-[10px] uppercase tracking-[0.14em] text-white/50">Location</dt>
-              <dd className="mt-2 font-display text-[16px] font-semibold leading-tight">{r.loc.label}</dd>
+              <dt className="font-body text-[10px] uppercase tracking-[0.14em] text-white/50">
+                Location
+              </dt>
+              <dd className="mt-2 font-display text-[16px] font-semibold leading-tight">
+                {r.loc.label}
+              </dd>
             </div>
             <div>
-              <dt className="font-body text-[10px] uppercase tracking-[0.14em] text-white/50">Programme</dt>
-              <dd className="mt-2 font-display text-[16px] font-semibold leading-tight">{r.tl.label}</dd>
+              <dt className="font-body text-[10px] uppercase tracking-[0.14em] text-white/50">
+                Programme
+              </dt>
+              <dd className="mt-2 font-display text-[16px] font-semibold leading-tight">
+                {r.tl.label}
+              </dd>
             </div>
           </dl>
         </div>
@@ -703,7 +860,8 @@ function ResultView({ brief, onReset }: { brief: Brief; onReset: () => void }) {
               </p>
               <p className="mt-2 text-[14px] leading-[1.7] text-[var(--ink)]">
                 This range sits below our typical minimum project size. We can still help with a
-                <strong> design-only consultation package</strong> — start with a call and we'll advise the best path forward.
+                <strong> design-only consultation package</strong> — start with a call and we'll
+                advise the best path forward.
               </p>
             </div>
           )}
@@ -717,16 +875,34 @@ function ResultView({ brief, onReset }: { brief: Brief; onReset: () => void }) {
 
           <ul className="mt-6 space-y-3 text-[14px] leading-[1.75] text-[var(--ink-soft)]">
             <li className="flex gap-3">
-              <span className="mt-[8px] block h-[6px] w-[6px] shrink-0 rounded-none bg-[var(--red)]" aria-hidden />
-              <span><strong className="text-[var(--ink)]">Included:</strong> concept, technical drawings, MEP, main contracting, finishes, joinery, standard FF&E.</span>
+              <span
+                className="mt-[8px] block h-[6px] w-[6px] shrink-0 rounded-none bg-[var(--red)]"
+                aria-hidden
+              />
+              <span>
+                <strong className="text-[var(--ink)]">Included:</strong> concept, technical
+                drawings, MEP, main contracting, finishes, joinery, standard FF&E.
+              </span>
             </li>
             <li className="flex gap-3">
-              <span className="mt-[8px] block h-[6px] w-[6px] shrink-0 rounded-none bg-[var(--red)]" aria-hidden />
-              <span><strong className="text-[var(--ink)]">Not included:</strong> statutory permits, imported one-off art, custom AV, base-build modifications.</span>
+              <span
+                className="mt-[8px] block h-[6px] w-[6px] shrink-0 rounded-none bg-[var(--red)]"
+                aria-hidden
+              />
+              <span>
+                <strong className="text-[var(--ink)]">Not included:</strong> statutory permits,
+                imported one-off art, custom AV, base-build modifications.
+              </span>
             </li>
             <li className="flex gap-3">
-              <span className="mt-[8px] block h-[6px] w-[6px] shrink-0 rounded-none bg-[var(--red)]" aria-hidden />
-              <span><strong className="text-[var(--ink)]">Final price</strong> is set only after a site survey and detailed BOQ — usually within 2 working days of our first call.</span>
+              <span
+                className="mt-[8px] block h-[6px] w-[6px] shrink-0 rounded-none bg-[var(--red)]"
+                aria-hidden
+              />
+              <span>
+                <strong className="text-[var(--ink)]">Final price</strong> is set only after a site
+                survey and detailed BOQ — usually within 2 working days of our first call.
+              </span>
             </li>
           </ul>
         </div>
@@ -738,7 +914,9 @@ function ResultView({ brief, onReset }: { brief: Brief; onReset: () => void }) {
               className="group inline-flex items-center gap-2 bg-[var(--ink)] px-6 py-4 font-body text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[var(--red)]"
             >
               Send this brief to YRD
-              <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+              <span aria-hidden className="transition-transform group-hover:translate-x-1">
+                →
+              </span>
             </a>
             <a
               href={`https://api.whatsapp.com/send?phone=201099933371&text=${encodeURIComponent(`Hi YRD — I just used the estimator. My indicative range is ${fmtEGP(r.low)}–${fmtEGP(r.high)} EGP for a ${r.area} m² ${brief.projectType} project. My name is ${brief.name}.`)}`}

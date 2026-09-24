@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
+import { submitLead } from "@/lib/lead";
 import yrdLogo from "@/assets/yrd-logo.webp.asset.json";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -15,7 +16,10 @@ const PAGE_URL = `${BASE}/contact`;
 const HERO_IMG = "https://yr-d.com/wp-content/uploads/2025/03/1-Air-Liquide-01.webp";
 
 const CONTACTS = {
-  whatsapp: { display: "+2010 999 33371", href: "https://api.whatsapp.com/send?phone=201099933371" },
+  whatsapp: {
+    display: "+2010 999 33371",
+    href: "https://api.whatsapp.com/send?phone=201099933371",
+  },
   phone: { display: "+201025451555", href: "tel:+201025451555" },
   emails: [
     { label: "For offers", value: "quote@yr-d.com" },
@@ -124,12 +128,11 @@ export const Route = createFileRoute("/contact")({
 
 /* Header + Footer moved to shared components. */
 
-
 /* ─── Split hero: editorial left + dark form right ─── */
 function SplitHero() {
   const [type, setType] = useState<string>(PROJECT_TYPES[0]);
   const [budget, setBudget] = useState<string>("");
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -146,44 +149,59 @@ function SplitHero() {
       toast.error("That email address doesn't look right.");
       return;
     }
+    if (form.phone.replace(/\D/g, "").length < 8) {
+      toast.error("Please add a phone or WhatsApp number.");
+      return;
+    }
 
     setState("sending");
-    try {
-      const subject = `New brief — ${type}${budget ? " · " + budget : ""}`;
-      const bodyLines = [
-        `Name: ${name}`,
-        `Email: ${email}`,
-        `Project type: ${type}`,
-        `Budget: ${budget || "—"}`,
-        "",
-        form.message.trim() || "(no additional notes)",
-      ].join("\n");
-      const mailto = `mailto:quote@yr-d.com?subject=${encodeURIComponent(
-        subject,
-      )}&body=${encodeURIComponent(bodyLines)}`;
-
-      // Some browsers block programmatic mailto navigation; guard it.
-      window.location.href = mailto;
-      window.setTimeout(() => {
-        setState("sent");
-        toast.success("Opening your email app…", {
-          description: "If nothing opens, email quote@yr-d.com directly.",
-        });
-      }, 400);
-    } catch (err) {
-      console.error(err);
-      setState("idle");
-      toast.error("Couldn't open your email app.", {
-        description: "Please email quote@yr-d.com or use WhatsApp instead.",
+    const phone = form.phone.trim();
+    submitLead("site-contact", {
+      name,
+      email,
+      phone,
+      projectType: type,
+      budget,
+      message: form.message.trim(),
+    })
+      .then((sent) => {
+        if (sent) {
+          setState("sent");
+          toast.success("Brief received — we'll reply within 2 working days.");
+          return;
+        }
+        openMailto(name, email, phone);
+      })
+      .catch((err) => {
+        console.error(err);
+        openMailto(name, email, phone);
       });
-    }
+  };
+
+  const openMailto = (name: string, email: string, phone: string) => {
+    const subject = `New brief — ${type}${budget ? " · " + budget : ""}`;
+    const bodyLines = [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Phone: ${phone || "—"}`,
+      `Project type: ${type}`,
+      `Budget: ${budget || "—"}`,
+      "",
+      form.message.trim() || "(no additional notes)",
+    ].join("\n");
+    window.location.href = `mailto:quote@yr-d.com?subject=${encodeURIComponent(
+      subject,
+    )}&body=${encodeURIComponent(bodyLines)}`;
+    window.setTimeout(() => {
+      setState("sent");
+      toast.success("Opening your email app…", {
+        description: "If nothing opens, email quote@yr-d.com directly.",
+      });
+    }, 400);
   };
 
   return (
-    <section
-      className="px-5 py-14 sm:px-8 lg:px-20 lg:py-20"
-      aria-labelledby="contact-h1"
-    >
+    <section className="px-5 py-14 sm:px-8 lg:px-20 lg:py-20" aria-labelledby="contact-h1">
       <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
         {/* LEFT — editorial */}
         <div className="flex flex-col space-y-10 lg:col-span-5 lg:space-y-12">
@@ -197,7 +215,8 @@ function SplitHero() {
               id="contact-h1"
               className="font-display text-[44px] font-extrabold leading-[0.9] tracking-[-0.035em] text-[var(--ink)] sm:text-[64px] lg:text-[80px]"
             >
-              Ready to<br />
+              Ready to
+              <br />
               build <span className="text-[var(--red)]">better?</span>
             </h1>
             <p className="max-w-[42ch] text-[16px] leading-[1.7] text-[var(--ink-soft)] lg:text-[18px]">
@@ -319,14 +338,14 @@ function SplitHero() {
               <h2 className="font-display text-[24px] font-bold tracking-tight text-[var(--paper)] sm:text-[30px]">
                 Request a proposal
               </h2>
-              <p className="font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-white/40">
+              <p className="font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">
                 No obligation · Free scoping call
               </p>
             </div>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
               <label className="flex flex-col gap-2">
-                <span className="font-body text-[10px] font-bold uppercase tracking-[0.14em] text-white/40">
+                <span className="font-body text-[10px] font-bold uppercase tracking-[0.14em] text-white/60">
                   Name
                 </span>
                 <input
@@ -338,11 +357,11 @@ function SplitHero() {
                   value={form.name}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                   placeholder="Full name"
-                  className="border-b border-white/20 bg-transparent py-2 text-[15px] text-white outline-none transition-colors placeholder:text-white/15 focus:border-[var(--red)]"
+                  className="border-b border-white/20 bg-transparent py-2 text-[15px] text-white outline-none transition-colors placeholder:text-white/35 focus:border-[var(--red)]"
                 />
               </label>
               <label className="flex flex-col gap-2">
-                <span className="font-body text-[10px] font-bold uppercase tracking-[0.14em] text-white/40">
+                <span className="font-body text-[10px] font-bold uppercase tracking-[0.14em] text-white/60">
                   Email
                 </span>
                 <input
@@ -354,13 +373,30 @@ function SplitHero() {
                   value={form.email}
                   onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
                   placeholder="you@company.com"
-                  className="border-b border-white/20 bg-transparent py-2 text-[15px] text-white outline-none transition-colors placeholder:text-white/15 focus:border-[var(--red)]"
+                  className="border-b border-white/20 bg-transparent py-2 text-[15px] text-white outline-none transition-colors placeholder:text-white/35 focus:border-[var(--red)]"
+                />
+              </label>
+              <label className="flex flex-col gap-2 md:col-span-2">
+                <span className="font-body text-[10px] font-bold uppercase tracking-[0.14em] text-white/60">
+                  Phone / WhatsApp
+                </span>
+                <input
+                  id="contact-phone"
+                  name="phone"
+                  required
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  value={form.phone}
+                  onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
+                  placeholder="+20 10 0000 0000"
+                  className="border-b border-white/20 bg-transparent py-2 text-[15px] text-white outline-none transition-colors placeholder:text-white/35 focus:border-[var(--red)]"
                 />
               </label>
             </div>
 
             <fieldset className="space-y-4">
-              <legend className="font-body text-[10px] font-bold uppercase tracking-[0.14em] text-white/40">
+              <legend className="font-body text-[10px] font-bold uppercase tracking-[0.14em] text-white/60">
                 Project type
               </legend>
               <div className="flex flex-wrap gap-2 sm:gap-3">
@@ -385,7 +421,7 @@ function SplitHero() {
             </fieldset>
 
             <fieldset className="space-y-4">
-              <legend className="font-body text-[10px] font-bold uppercase tracking-[0.14em] text-white/40">
+              <legend className="font-body text-[10px] font-bold uppercase tracking-[0.14em] text-white/60">
                 Estimated budget (optional)
               </legend>
               <div className="flex flex-wrap gap-2 sm:gap-3">
@@ -410,7 +446,7 @@ function SplitHero() {
             </fieldset>
 
             <label className="flex flex-col gap-2">
-              <span className="font-body text-[10px] font-bold uppercase tracking-[0.14em] text-white/40">
+              <span className="font-body text-[10px] font-bold uppercase tracking-[0.14em] text-white/60">
                 Project brief
               </span>
               <textarea
@@ -420,7 +456,7 @@ function SplitHero() {
                 value={form.message}
                 onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
                 placeholder="Floor area, location, target handover, references…"
-                className="resize-none border-b border-white/20 bg-transparent py-2 text-[15px] text-white outline-none transition-colors placeholder:text-white/15 focus:border-[var(--red)]"
+                className="resize-none border-b border-white/20 bg-transparent py-2 text-[15px] text-white outline-none transition-colors placeholder:text-white/35 focus:border-[var(--red)]"
               />
             </label>
 
@@ -444,7 +480,7 @@ function SplitHero() {
                   Instant WhatsApp
                 </a>
                 <span aria-hidden className="h-1 w-1 rounded-none bg-white/20" />
-                <span className="font-body text-[10px] font-bold uppercase tracking-[0.14em] text-white/40">
+                <span className="font-body text-[10px] font-bold uppercase tracking-[0.14em] text-white/60">
                   Average reply · 15 min
                 </span>
               </div>
@@ -545,10 +581,7 @@ function FloatingWhatsApp() {
       aria-label="Chat on WhatsApp"
       className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 bg-[var(--ink)] px-5 py-3 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[var(--red)] md:bottom-8 md:right-8"
     >
-      <span
-        aria-hidden
-        className="relative flex h-2 w-2"
-      >
+      <span aria-hidden className="relative flex h-2 w-2">
         <span className="absolute inline-flex h-full w-full animate-ping rounded-none bg-[var(--red)] opacity-75" />
         <span className="relative inline-flex h-2 w-2 rounded-none bg-[var(--red)]" />
       </span>
@@ -562,7 +595,12 @@ function Contact() {
     <SiteShell>
       <SiteHeader
         activeLabel="Contact"
-        cta={{ short: "WhatsApp", long: "WhatsApp us", href: CONTACTS.whatsapp.href, external: true }}
+        cta={{
+          short: "WhatsApp",
+          long: "WhatsApp us",
+          href: CONTACTS.whatsapp.href,
+          external: true,
+        }}
       />
 
       <SplitHero />
