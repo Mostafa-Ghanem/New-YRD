@@ -79,7 +79,7 @@ const PROJECTS = [
     location: "Riyadh · KSA",
     sector: "Corporate",
     result: "Concept for Saudi digital gov. authority",
-    img: "https://yr-d.com/wp-content/uploads/2024/03/1-tech-building-1.jpg",
+    img: "/images/wp/2024/03/1-tech-building-1.jpg",
     col: 1,
   },
   {

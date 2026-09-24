@@ -11,7 +11,7 @@ const PAGE_URL = `${BASE}/about`;
 
 /* Hero + editorial imagery pulled from yr-d.com media library */
 const IMG = {
-  hero: "https://yr-d.com/wp-content/uploads/2025/03/1-Air-Liquide-01.webp",
+  hero: "/images/wp/2025/03/1-Air-Liquide-01.webp",
   aboutOne: "https://yr-d.com/wp-content/uploads/2022/12/about-us-1-6-1.avif",
   mission: "https://yr-d.com/wp-content/uploads/2022/12/About-Us-2-5-1.avif",
   vision: "https://yr-d.com/wp-content/uploads/2022/12/About-Us-3-3-1.avif",

@@ -13,7 +13,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const BASE = SITE_URL;
 const PAGE_URL = `${BASE}/contact`;
 
-const HERO_IMG = "https://yr-d.com/wp-content/uploads/2025/03/1-Air-Liquide-01.webp";
+const HERO_IMG = "/images/wp/2025/03/1-Air-Liquide-01.webp";
 
 const CONTACTS = {
   whatsapp: {

@@ -56,14 +56,14 @@ export const PROJECTS: Project[] = [
     description:
       "Airliquide, a leader in medical gases, entrusted YRD with the design of its new HQ in the Sodic administrative complex. The scheme rejects hierarchical space allocation in favour of equality — open floors for every employee, with meeting rooms as the only closed volumes, sized from two people up to thirteen. A calm palette of greys, light wood and full carpeting delivers a quiet, focused work environment, with open zones distributed along the façade to work under daylight.",
     images: [
-      "https://yr-d.com/wp-content/uploads/2025/03/1-airliquide-1.webp",
-      "https://yr-d.com/wp-content/uploads/2025/03/1-airliquide-2.webp",
-      "https://yr-d.com/wp-content/uploads/2025/03/1-airliquide-3.webp",
-      "https://yr-d.com/wp-content/uploads/2025/03/1-airliquide-4.webp",
-      "https://yr-d.com/wp-content/uploads/2025/03/1-airliquide-5.webp",
-      "https://yr-d.com/wp-content/uploads/2025/03/1-airliquide-6.webp",
-      "https://yr-d.com/wp-content/uploads/2025/03/1-airliquide-7-scaled.webp",
-      "https://yr-d.com/wp-content/uploads/2025/03/1-airliquide-8.webp",
+      "/images/wp/2025/03/1-airliquide-1.webp",
+      "/images/wp/2025/03/1-airliquide-2.webp",
+      "/images/wp/2025/03/1-airliquide-3.webp",
+      "/images/wp/2025/03/1-airliquide-4.webp",
+      "/images/wp/2025/03/1-airliquide-5.webp",
+      "/images/wp/2025/03/1-airliquide-6.webp",
+      "/images/wp/2025/03/1-airliquide-7-scaled.webp",
+      "/images/wp/2025/03/1-airliquide-8.webp",
     ],
   },
   {
@@ -77,11 +77,11 @@ export const PROJECTS: Project[] = [
     description:
       "A global leader in metering solutions and energy management for over 20 years, EMG asked YRD to design a headquarters that reflects its vision and international impact. Reception combines warm wood, minimalist furnishings and integrated lighting; the collaborative floor pairs ergonomic seating and dynamic lighting with a centrepiece green wall for sustainability. The executive meeting room blends neutral tones, natural lighting and a global map mural marking EMG’s international reach.",
     images: [
-      "https://yr-d.com/wp-content/uploads/2025/03/2-Elswedy2-1.webp",
-      "https://yr-d.com/wp-content/uploads/2025/03/2-Elswedy2-2.webp",
-      "https://yr-d.com/wp-content/uploads/2025/03/2-Elswedy2-3.webp",
-      "https://yr-d.com/wp-content/uploads/2025/03/2-Elswedy2-4.webp",
-      "https://yr-d.com/wp-content/uploads/2025/03/2-Elswedy2-5.webp",
+      "/images/wp/2025/03/2-Elswedy2-1.webp",
+      "/images/wp/2025/03/2-Elswedy2-2.webp",
+      "/images/wp/2025/03/2-Elswedy2-3.webp",
+      "/images/wp/2025/03/2-Elswedy2-4.webp",
+      "/images/wp/2025/03/2-Elswedy2-5.webp",
     ],
   },
   {
@@ -95,13 +95,13 @@ export const PROJECTS: Project[] = [
     description:
       "YRD prepared the interior design concept for Saudi Arabia’s Digital Government Authority building in Riyadh (via Tools & Solution). The building supports technological activities aligned with Vision 2030, and the concept deploys the latest display systems throughout — an Emerging Lab for high-impact research, an Immersion Lab connecting the physical to the digital, and training halls reimagined for stronger trainer–trainee interaction.",
     images: [
-      "https://yr-d.com/wp-content/uploads/2024/02/1-DIGITAL-1.jpg",
-      "https://yr-d.com/wp-content/uploads/2024/02/1-DIGITAL-2.jpg",
-      "https://yr-d.com/wp-content/uploads/2024/02/1-DIGITAL-3.jpg",
-      "https://yr-d.com/wp-content/uploads/2024/02/1-DIGITAL-4.jpg",
-      "https://yr-d.com/wp-content/uploads/2024/02/1-DIGITAL-5.jpg",
-      "https://yr-d.com/wp-content/uploads/2024/02/1-DIGITAL-6.jpg",
-      "https://yr-d.com/wp-content/uploads/2024/02/1-DIGITAL-7.jpg",
+      "/images/wp/2024/02/1-DIGITAL-1.jpg",
+      "/images/wp/2024/02/1-DIGITAL-2.jpg",
+      "/images/wp/2024/02/1-DIGITAL-3.jpg",
+      "/images/wp/2024/02/1-DIGITAL-4.jpg",
+      "/images/wp/2024/02/1-DIGITAL-5.jpg",
+      "/images/wp/2024/02/1-DIGITAL-6.jpg",
+      "/images/wp/2024/02/1-DIGITAL-7.jpg",
     ],
   },
   {
@@ -115,10 +115,10 @@ export const PROJECTS: Project[] = [
     description:
       "A sleek, modern workspace for Paxton — a leader in pharmaceuticals, cosmeceuticals and medical devices. The scheme opens with a warm-wood reception softened by greenery and glass partitions, backed by one-to-one alcoves for focused discussions, ergonomic workstations in a neutral, biophilic palette, and soundproof meeting rooms with integrated technology.",
     images: [
-      "https://yr-d.com/wp-content/uploads/2025/03/4-Paxton-1.webp",
-      "https://yr-d.com/wp-content/uploads/2025/03/4-Paxton-2.webp",
-      "https://yr-d.com/wp-content/uploads/2025/03/4-Paxton-3.webp",
-      "https://yr-d.com/wp-content/uploads/2025/03/4-Paxton-4.webp",
+      "/images/wp/2025/03/4-Paxton-1.webp",
+      "/images/wp/2025/03/4-Paxton-2.webp",
+      "/images/wp/2025/03/4-Paxton-3.webp",
+      "/images/wp/2025/03/4-Paxton-4.webp",
     ],
   },
   {
@@ -347,9 +347,9 @@ export const PROJECTS: Project[] = [
     description:
       "Menaitech’s medium-sized office fit its brief on paper, but YRD pushed the plate further — expanding capacity for more activity and headcount without congestion, through open planning broken only by glass-fronted meeting rooms and manager offices overlooking a daylit terrace. An exposed ceiling absorbs the low structural height and eases future modifications; grey matte porcelain meets grey carpet in the closed rooms; wooden claddings warm walls and ceilings. A triangular meeting table with a tree at its centre becomes the room’s focal point.",
     images: [
-      "https://yr-d.com/wp-content/uploads/2024/02/3-meniatech-1.jpg",
-      "https://yr-d.com/wp-content/uploads/2024/02/3-MENIATECH-2-.jpg",
-      "https://yr-d.com/wp-content/uploads/2024/02/3-MENIATECH-3-.jpg",
+      "/images/wp/2024/02/3-meniatech-1.jpg",
+      "/images/wp/2024/02/3-MENIATECH-2-.jpg",
+      "/images/wp/2024/02/3-MENIATECH-3-.jpg",
     ],
   },
 ];

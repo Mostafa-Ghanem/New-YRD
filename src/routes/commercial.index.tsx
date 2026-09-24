@@ -105,10 +105,10 @@ export const PROJECTS: Project[] = [
     description:
       "The second store in the L'AZURDE new-concept rollout for CFC Mall — same design vocabulary as Madinaty, executed at a slightly different plate. Simple ceiling with indirect light, wall claddings that host the display units, marble and natural-wood floors in light beige with matt-gold accents to keep every gold and diamond piece legible on the shelf.",
     images: [
-      "https://yr-d.com/wp-content/uploads/2025/03/4-lazurde-cfc-1-scaled.webp",
-      "https://yr-d.com/wp-content/uploads/2025/03/4-lazurde-cfc-2-scaled.webp",
-      "https://yr-d.com/wp-content/uploads/2025/03/4-lazurde-cfc-3-scaled.webp",
-      "https://yr-d.com/wp-content/uploads/2025/03/4-lazurde-cfc-4-scaled.webp",
+      "/images/wp/2025/03/4-lazurde-cfc-1-scaled.webp",
+      "/images/wp/2025/03/4-lazurde-cfc-2-scaled.webp",
+      "/images/wp/2025/03/4-lazurde-cfc-3-scaled.webp",
+      "/images/wp/2025/03/4-lazurde-cfc-4-scaled.webp",
     ],
   },
   {
@@ -217,9 +217,9 @@ export const PROJECTS: Project[] = [
     description:
       "Egypt's first charity shop, designed as a contemporary, inviting retail space. Warm-wood tones meet crisp white panels; the walls layer sleek panelling with recessed, backlit wooden shelving to lift the merchandise. Vertical greenery adds a fresh, eco-forward note. The ceiling holds a modern industrial line — black structural elements, concealed lighting and spotlights — for a balanced, elegant retail read that still carries the foundation's ethos.",
     images: [
-      "https://yr-d.com/wp-content/uploads/2025/03/11-mersal-1.webp",
-      "https://yr-d.com/wp-content/uploads/2025/03/11-mersal-2.webp",
-      "https://yr-d.com/wp-content/uploads/2025/03/11-mersal-3.webp",
+      "/images/wp/2025/03/11-mersal-1.webp",
+      "/images/wp/2025/03/11-mersal-2.webp",
+      "/images/wp/2025/03/11-mersal-3.webp",
     ],
   },
   {
@@ -265,7 +265,7 @@ export const PROJECTS: Project[] = [
       "A long-façade lounge wedged between two direct competitors — the design brief pivots on visibility. The full façade is glazed, with the entry zone deliberately door-less to pull passengers in; a large bar and a live cooking station drive the middle of the lounge to the same end, capped with a bespoke lighting piece for attention. Circular columns are treated with wood, artificial grass and a Corian suspended counter to double as dining and businessmen service centres. Built-in seating saves space while giving the waiting areas variety, and the smoking room is treated as an attraction with a glass interface.",
     images: [
       "https://yr-d.com/wp-content/uploads/2022/12/16-Cairo1.avif",
-      "https://yr-d.com/wp-content/uploads/2024/03/16-Cairo2.jpg",
+      "/images/wp/2024/03/16-Cairo2.jpg",
     ],
   },
   {

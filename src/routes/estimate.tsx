@@ -9,7 +9,7 @@ import { SITE_NAV_LEAN, SITE_URL } from "@/lib/site-nav";
 const BASE = SITE_URL;
 const PAGE_URL = `${BASE}/estimate`;
 
-const HERO_IMG = "https://yr-d.com/wp-content/uploads/2025/03/1-Air-Liquide-01.webp";
+const HERO_IMG = "/images/wp/2025/03/1-Air-Liquide-01.webp";
 
 /* ─── PRICING MODEL — INDICATIVE RANGES (EGP / m²) ───
    Wide ranges are intentional. Final quote issued after site survey + BOQ. */

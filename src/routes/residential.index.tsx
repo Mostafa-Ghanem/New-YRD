@@ -55,11 +55,11 @@ export const PROJECTS: Project[] = [
     description:
       "Overlooking the golf area in Madinaty, this house was tuned to the family's multiple needs while expressing a modern language of luxury. Marble and wood carry through as the two natural materials; the theme is calm, built on layered shades of beige across paints, marble and wood. Indirect lighting anchors the mood — soft, generous, comfortable — and the furniture is chosen for the ease of the people using it, not just for the room.",
     images: [
-      "https://yr-d.com/wp-content/uploads/2024/03/1-madinaty-4055.jpg",
-      "https://yr-d.com/wp-content/uploads/2024/03/1-madinaty-4051.jpg",
-      "https://yr-d.com/wp-content/uploads/2024/03/1-madinaty-4052.jpg",
-      "https://yr-d.com/wp-content/uploads/2024/03/1-madinaty-4053.jpg",
-      "https://yr-d.com/wp-content/uploads/2024/03/1-madinaty-4054.jpg",
+      "/images/wp/2024/03/1-madinaty-4055.jpg",
+      "/images/wp/2024/03/1-madinaty-4051.jpg",
+      "/images/wp/2024/03/1-madinaty-4052.jpg",
+      "/images/wp/2024/03/1-madinaty-4053.jpg",
+      "/images/wp/2024/03/1-madinaty-4054.jpg",
     ],
   },
   {
@@ -73,11 +73,11 @@ export const PROJECTS: Project[] = [
     description:
       "Straight lines, marble and wood on walls and floors bring modernity and quiet luxury to this home. The ground floor is planned as a generous reception with wide openings onto the garden; indirect lighting on ceilings and walls softens the volume. Bedrooms, living rooms and bathrooms carry the same design DNA to preserve one continuous language across the whole house.",
     images: [
-      "https://yr-d.com/wp-content/uploads/2024/03/2-joulz-4.jpg",
-      "https://yr-d.com/wp-content/uploads/2024/03/2-joulz-5.jpg",
-      "https://yr-d.com/wp-content/uploads/2024/03/2-joulz-1.jpg",
-      "https://yr-d.com/wp-content/uploads/2024/03/2-joulz-2.jpg",
-      "https://yr-d.com/wp-content/uploads/2024/03/2-joulz-3.jpg",
+      "/images/wp/2024/03/2-joulz-4.jpg",
+      "/images/wp/2024/03/2-joulz-5.jpg",
+      "/images/wp/2024/03/2-joulz-1.jpg",
+      "/images/wp/2024/03/2-joulz-2.jpg",
+      "/images/wp/2024/03/2-joulz-3.jpg",
     ],
   },
   {
@@ -91,12 +91,12 @@ export const PROJECTS: Project[] = [
     description:
       "The architecture puts a triple-height patio at the centre of the house — the interior design amplifies that with one continuous design unit across three floors. The ground floor opens fully onto the middle void (glazed from above) with kitchen, living and dining wrapping around it; the main staircase sits opposite. The palette moves through greys from light to dark per the client's taste, held together with straight lines and simple furniture detailing.",
     images: [
-      "https://yr-d.com/wp-content/uploads/2024/03/3-lakewest-5.jpg",
-      "https://yr-d.com/wp-content/uploads/2024/03/3-lakewest-6.jpg",
-      "https://yr-d.com/wp-content/uploads/2024/03/3-lakewest-1.jpg",
-      "https://yr-d.com/wp-content/uploads/2024/03/3-lakewest-2.jpg",
-      "https://yr-d.com/wp-content/uploads/2024/03/3-lakewest-3.jpg",
-      "https://yr-d.com/wp-content/uploads/2024/03/3-lakewest-4.jpg",
+      "/images/wp/2024/03/3-lakewest-5.jpg",
+      "/images/wp/2024/03/3-lakewest-6.jpg",
+      "/images/wp/2024/03/3-lakewest-1.jpg",
+      "/images/wp/2024/03/3-lakewest-2.jpg",
+      "/images/wp/2024/03/3-lakewest-3.jpg",
+      "/images/wp/2024/03/3-lakewest-4.jpg",
     ],
   },
   {
@@ -110,11 +110,11 @@ export const PROJECTS: Project[] = [
     description:
       "A small footprint carrying many elegant details, tuned around the harmony of materials, colours and finishes. Floors run in just two marbles — white and grey — with light golden wood balanced by darker greys. Lighting units in black and gold act as jewellery. Openings are pulled toward the garden so most of the internal spaces enjoy the view, while indirect lighting on ceilings and walls lifts the calm.",
     images: [
-      "https://yr-d.com/wp-content/uploads/2025/03/5-tarek-3.webp",
-      "https://yr-d.com/wp-content/uploads/2025/03/5-tarek-4.webp",
-      "https://yr-d.com/wp-content/uploads/2025/03/5-tarek-5.webp",
-      "https://yr-d.com/wp-content/uploads/2025/03/5-tarek-1.webp",
-      "https://yr-d.com/wp-content/uploads/2025/03/5-tarek-2-scaled.webp",
+      "/images/wp/2025/03/5-tarek-3.webp",
+      "/images/wp/2025/03/5-tarek-4.webp",
+      "/images/wp/2025/03/5-tarek-5.webp",
+      "/images/wp/2025/03/5-tarek-1.webp",
+      "/images/wp/2025/03/5-tarek-2-scaled.webp",
     ],
   },
   {
@@ -146,7 +146,7 @@ export const PROJECTS: Project[] = [
     description:
       "The Uptown house arrived fully finished with furniture already supplied for another home — the design problem was compatibility, not blank-slate creativity. YRD reworked the plan to reconcile the existing shell, the pre-supplied furniture and the client's new needs — opening the kitchen to the reception, redesigning master bedroom, living and bathrooms, and swapping selected finishes to serve the furniture. Wood, marble and grey paints under indirect lighting close the picture with a calm, luxurious atmosphere.",
     images: [
-      "https://yr-d.com/wp-content/uploads/2024/03/9-East-town-3-.jpg",
+      "/images/wp/2024/03/9-East-town-3-.jpg",
       "https://yr-d.com/wp-content/uploads/2022/12/5-East-town-2.avif",
       "https://yr-d.com/wp-content/uploads/2022/12/5-East-town-1.avif",
     ],
