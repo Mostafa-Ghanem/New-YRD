@@ -305,7 +305,7 @@ function StatItem({ n, l, suffix, active }: { n: number; l: string; suffix: stri
 function StatsBand() {
   const { ref, seen } = useReveal<HTMLDivElement>();
   return (
-    <section ref={ref} className="border-y border-[var(--hairline)] bg-[var(--paper-soft,#f6f4ef)] px-5 py-12 sm:px-8 lg:px-20 lg:py-14">
+    <section ref={ref} className="border-y border-[var(--hairline)] bg-[var(--frame)] px-5 py-12 sm:px-8 lg:px-20 lg:py-14">
       <dl className="grid grid-cols-2 gap-y-8 sm:grid-cols-4">
         {STATS.map((s) => (
           <StatItem key={s.l} n={s.n} l={s.l} suffix={s.suffix} active={seen} />
@@ -445,7 +445,7 @@ function ValuesGrid() {
               key={v.t}
               onMouseEnter={() => setActive(i)}
               className={`group grid cursor-default grid-cols-[auto_1fr_auto] items-start gap-6 border-t border-[var(--hairline)] py-6 transition-colors last:border-b lg:grid-cols-[64px_1fr_1fr] lg:gap-10 ${
-                active === i ? "bg-[var(--paper-soft,#f6f4ef)]" : ""
+                active === i ? "bg-[var(--frame)]" : ""
               }`}
             >
               <span className="font-body text-[11px] font-semibold text-[var(--red)]">0{i + 1}</span>
@@ -465,7 +465,7 @@ function ValuesGrid() {
 
 function Timeline() {
   return (
-    <section className="border-b border-[var(--hairline)] bg-[var(--paper-soft,#f6f4ef)] px-5 py-16 sm:px-8 lg:px-20 lg:py-24">
+    <section className="border-b border-[var(--hairline)] bg-[var(--frame)] px-5 py-16 sm:px-8 lg:px-20 lg:py-24">
       <div className="mb-12 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--meta)]">
@@ -621,7 +621,7 @@ function TeamSection() {
           {TEAM.map((t, i) => (
             <li
               key={t.role}
-              className={`group border border-[var(--hairline)] bg-[var(--paper)] p-6 transition-all duration-700 hover:border-[var(--ink)] hover:shadow-[0_20px_40px_-30px_rgba(0,0,0,0.35)] ${
+              className={`group border border-[var(--hairline)] bg-[var(--paper)] p-6 transition-all duration-700 hover:border-[var(--ink)] ${
                 seen ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
               }`}
               style={{ transitionDelay: `${i * 90}ms` }}
@@ -695,7 +695,7 @@ function Achievements() {
             "Long-standing partnerships with leading suppliers of furniture, materials and MEP systems.",
           ].map((line, i) => (
             <li key={i} className="flex gap-4 text-[15px] leading-[1.8] text-[var(--ink)]">
-              <span className="mt-2 block h-[6px] w-[6px] flex-shrink-0 rounded-full bg-[var(--red)]" aria-hidden />
+              <span className="mt-2 block h-[6px] w-[6px] flex-shrink-0 rounded-none bg-[var(--red)]" aria-hidden />
               <span>{line}</span>
             </li>
           ))}

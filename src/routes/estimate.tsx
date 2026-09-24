@@ -245,15 +245,15 @@ function Wizard({
         </div>
         <ul className="relative mt-12 space-y-4 text-[13px] leading-[1.6] text-white/70">
           <li className="flex gap-3">
-            <span className="mt-[7px] block h-[6px] w-[6px] shrink-0 rounded-full bg-[var(--red)]" aria-hidden />
+            <span className="mt-[7px] block h-[6px] w-[6px] shrink-0 rounded-none bg-[var(--red)]" aria-hidden />
             <span>Takes 2 minutes · no phone number required to see the range</span>
           </li>
           <li className="flex gap-3">
-            <span className="mt-[7px] block h-[6px] w-[6px] shrink-0 rounded-full bg-[var(--red)]" aria-hidden />
+            <span className="mt-[7px] block h-[6px] w-[6px] shrink-0 rounded-none bg-[var(--red)]" aria-hidden />
             <span>Private — your brief is emailed only to a senior estimator, not stored publicly</span>
           </li>
           <li className="flex gap-3">
-            <span className="mt-[7px] block h-[6px] w-[6px] shrink-0 rounded-full bg-[var(--red)]" aria-hidden />
+            <span className="mt-[7px] block h-[6px] w-[6px] shrink-0 rounded-none bg-[var(--red)]" aria-hidden />
             <span>Scoped proposal + programme sent back within 2 working days</span>
           </li>
         </ul>
@@ -436,14 +436,14 @@ function StepLocation({ value, onChange }: { value: string; onChange: (v: string
             onClick={() => onChange(l.id)}
             className={`flex w-full items-center justify-between gap-4 border p-4 text-left transition-all ${
               value === l.id
-                ? "border-[var(--ink)] bg-[var(--paper-soft,#f6f4ef)]"
+                ? "border-[var(--ink)] bg-[var(--frame)]"
                 : "border-[var(--hairline)] hover:border-[var(--ink)]"
             }`}
           >
             <span className="font-display text-[16px] font-semibold text-[var(--ink)] lg:text-[18px]">
               {l.label}
             </span>
-            <span className={`block h-4 w-4 rounded-full border-2 ${value === l.id ? "border-[var(--red)] bg-[var(--red)]" : "border-[var(--hairline)]"}`} />
+            <span className={`block h-4 w-4 rounded-none border-2 ${value === l.id ? "border-[var(--red)] bg-[var(--red)]" : "border-[var(--hairline)]"}`} />
           </button>
         ))}
       </div>
@@ -717,15 +717,15 @@ function ResultView({ brief, onReset }: { brief: Brief; onReset: () => void }) {
 
           <ul className="mt-6 space-y-3 text-[14px] leading-[1.75] text-[var(--ink-soft)]">
             <li className="flex gap-3">
-              <span className="mt-[8px] block h-[6px] w-[6px] shrink-0 rounded-full bg-[var(--red)]" aria-hidden />
+              <span className="mt-[8px] block h-[6px] w-[6px] shrink-0 rounded-none bg-[var(--red)]" aria-hidden />
               <span><strong className="text-[var(--ink)]">Included:</strong> concept, technical drawings, MEP, main contracting, finishes, joinery, standard FF&E.</span>
             </li>
             <li className="flex gap-3">
-              <span className="mt-[8px] block h-[6px] w-[6px] shrink-0 rounded-full bg-[var(--red)]" aria-hidden />
+              <span className="mt-[8px] block h-[6px] w-[6px] shrink-0 rounded-none bg-[var(--red)]" aria-hidden />
               <span><strong className="text-[var(--ink)]">Not included:</strong> statutory permits, imported one-off art, custom AV, base-build modifications.</span>
             </li>
             <li className="flex gap-3">
-              <span className="mt-[8px] block h-[6px] w-[6px] shrink-0 rounded-full bg-[var(--red)]" aria-hidden />
+              <span className="mt-[8px] block h-[6px] w-[6px] shrink-0 rounded-none bg-[var(--red)]" aria-hidden />
               <span><strong className="text-[var(--ink)]">Final price</strong> is set only after a site survey and detailed BOQ — usually within 2 working days of our first call.</span>
             </li>
           </ul>

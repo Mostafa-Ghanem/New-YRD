@@ -294,12 +294,12 @@ function SplitHero() {
             rel="noopener noreferrer"
             className="group flex aspect-video w-full flex-col items-center justify-center space-y-3 border border-[var(--hairline)] bg-[var(--ink)]/5 p-8 text-center transition-colors hover:border-[var(--ink)]"
           >
-            <div className="relative flex h-12 w-12 items-center justify-center rounded-full border border-[var(--red)]">
+            <div className="relative flex h-12 w-12 items-center justify-center rounded-none border border-[var(--red)]">
               <span
                 aria-hidden
-                className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--red)]/40"
+                className="absolute inline-flex h-full w-full animate-ping rounded-none bg-[var(--red)]/40"
               />
-              <span className="relative h-2 w-2 rounded-full bg-[var(--red)]" />
+              <span className="relative h-2 w-2 rounded-none bg-[var(--red)]" />
             </div>
             <div>
               <p className="font-display text-[13px] font-bold uppercase tracking-[0.14em]">
@@ -313,11 +313,7 @@ function SplitHero() {
         </div>
 
         {/* RIGHT — dark conversion block */}
-        <div className="relative overflow-hidden bg-[var(--ink)] p-7 shadow-2xl sm:p-10 lg:col-span-7 lg:p-14">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[var(--red)]/15 blur-3xl"
-          />
+        <div className="relative overflow-hidden bg-[var(--ink)] p-7 sm:p-10 lg:col-span-7 lg:p-14">
           <form onSubmit={onSubmit} className="relative z-10 space-y-9">
             <div className="space-y-2">
               <h2 className="font-display text-[24px] font-bold uppercase tracking-tight text-[var(--paper)] sm:text-[30px]">
@@ -447,7 +443,7 @@ function SplitHero() {
                 >
                   Instant WhatsApp
                 </a>
-                <span aria-hidden className="h-1 w-1 rounded-full bg-white/20" />
+                <span aria-hidden className="h-1 w-1 rounded-none bg-white/20" />
                 <span className="font-body text-[10px] font-bold uppercase tracking-[0.14em] text-white/40">
                   Average reply · 15 min
                 </span>
@@ -547,14 +543,14 @@ function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
-      className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 bg-[var(--ink)] px-5 py-3 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-white shadow-2xl transition-colors hover:bg-[var(--red)] md:bottom-8 md:right-8"
+      className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 bg-[var(--ink)] px-5 py-3 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[var(--red)] md:bottom-8 md:right-8"
     >
       <span
         aria-hidden
         className="relative flex h-2 w-2"
       >
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--red)] opacity-75" />
-        <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--red)]" />
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-none bg-[var(--red)] opacity-75" />
+        <span className="relative inline-flex h-2 w-2 rounded-none bg-[var(--red)]" />
       </span>
       WhatsApp us
     </a>

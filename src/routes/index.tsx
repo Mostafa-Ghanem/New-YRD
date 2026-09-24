@@ -393,8 +393,8 @@ function AnnouncementBar() {
     <div className="hidden items-center justify-between border-b border-[var(--hairline)] px-5 py-3 font-body text-[11px] uppercase tracking-[0.14em] text-[var(--meta)] sm:px-8 md:flex lg:px-20">
       <div className="flex items-center gap-3">
         <span className="relative flex h-2 w-2">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--red)] opacity-60" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--red)]" />
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-none bg-[var(--red)] opacity-60" />
+          <span className="relative inline-flex h-2 w-2 rounded-none bg-[var(--red)]" />
         </span>
         <span>Now booking Q2 2026 · 2 slots remaining</span>
       </div>

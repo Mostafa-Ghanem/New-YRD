@@ -165,7 +165,7 @@ function ServicesPage() {
             <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--meta)]">Services</div>
             <h1 className="mt-3 font-display text-[38px] leading-[1.05] tracking-tight text-[var(--ink)] sm:text-[46px] lg:text-[60px]">
               Design. Build. Furnish.<br />
-              <span className="text-[var(--red,#c4302b)]">Delivered turnkey.</span>
+              <span className="text-[var(--red)]">Delivered turnkey.</span>
             </h1>
             <p className="mt-6 max-w-xl font-body text-[16px] leading-[1.7] text-[var(--ink-soft)] lg:text-[17px]">
               Since 1996, YRD has delivered corporate, commercial and residential interiors under one contract —
@@ -173,7 +173,7 @@ function ServicesPage() {
               to a fully furnished space ready to use.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="/estimate" className="inline-flex items-center gap-2 bg-[var(--ink)] px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-white hover:bg-[var(--red,#c4302b)]">
+              <a href="/estimate" className="inline-flex items-center gap-2 bg-[var(--ink)] px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-white hover:bg-[var(--red)]">
                 Get a quote in 2 days <span aria-hidden>→</span>
               </a>
               <a href="#designs" className="inline-flex items-center gap-2 border border-[var(--ink)] px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink)] hover:bg-[var(--ink)] hover:text-white">
@@ -204,7 +204,7 @@ function ServicesPage() {
                   href={`#${t.id}`}
                   className={`block border-l-2 pl-4 py-2 text-[14px] transition-colors ${
                     active === t.id
-                      ? "border-[var(--red,#c4302b)] font-semibold text-[var(--ink)]"
+                      ? "border-[var(--red)] font-semibold text-[var(--ink)]"
                       : "border-transparent text-[var(--ink-soft)] hover:text-[var(--ink)]"
                   }`}
                 >
@@ -218,7 +218,7 @@ function ServicesPage() {
         <main className="min-w-0">
           {/* DESIGNS */}
           <section id="designs" className="scroll-mt-[110px]">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--red,#c4302b)]">01 · Service</div>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--red)]">01 · Service</div>
             <h2 className="mt-2 font-display text-[32px] leading-tight tracking-tight sm:text-[40px] lg:text-[48px]">Designs</h2>
             <p className="mt-5 max-w-3xl text-[16px] leading-[1.75] text-[var(--ink-soft)]">
               Since establishment, YRD has directed its design work not only to the local market but to clients
@@ -277,7 +277,7 @@ function ServicesPage() {
 
           {/* IMPLEMENTATION */}
           <section id="implementation" className="mt-24 scroll-mt-[110px] border-t border-[var(--hairline)] pt-16">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--red,#c4302b)]">02 · Service</div>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--red)]">02 · Service</div>
             <h2 className="mt-2 font-display text-[32px] leading-tight tracking-tight sm:text-[40px] lg:text-[48px]">Implementation</h2>
             <p className="mt-5 max-w-3xl text-[16px] leading-[1.75] text-[var(--ink-soft)]">
               We deliver integrated interior finishes for administrative, commercial and residential projects.
@@ -318,7 +318,7 @@ function ServicesPage() {
 
           {/* FURNISHING */}
           <section id="furnishing" className="mt-24 scroll-mt-[110px] border-t border-[var(--hairline)] pt-16">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--red,#c4302b)]">03 · Service</div>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--red)]">03 · Service</div>
             <h2 className="mt-2 font-display text-[32px] leading-tight tracking-tight sm:text-[40px] lg:text-[48px]">Furnishing</h2>
             <p className="mt-5 max-w-3xl text-[16px] leading-[1.75] text-[var(--ink-soft)]">
               We supply high-quality imported and locally manufactured furniture for administrative, commercial
@@ -337,7 +337,7 @@ function ServicesPage() {
                 { title: "Ready-made units", body: "Sourced office desks, task seating, sofas, meeting chairs and modular systems from vetted suppliers." },
                 { title: "Accessories & finishes", body: "Curtains, plants, artwork and murals — the last layer that turns a fit-out into a working space." },
               ].map((f) => (
-                <li key={f.title} className="border-l-2 border-[var(--red,#c4302b)] pl-5">
+                <li key={f.title} className="border-l-2 border-[var(--red)] pl-5">
                   <div className="font-display text-[18px] font-semibold">{f.title}</div>
                   <p className="mt-2 text-[14px] leading-[1.7] text-[var(--ink-soft)]">{f.body}</p>
                 </li>
@@ -347,7 +347,7 @@ function ServicesPage() {
 
           {/* HOW WE WORK */}
           <section id="how-we-work" className="mt-24 scroll-mt-[110px] border-t border-[var(--hairline)] pt-16">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--red,#c4302b)]">04 · Process</div>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--red)]">04 · Process</div>
             <h2 className="mt-2 font-display text-[32px] leading-tight tracking-tight sm:text-[40px] lg:text-[48px]">How We Work</h2>
             <p className="mt-5 max-w-3xl text-[16px] leading-[1.75] text-[var(--ink-soft)]">
               The 12-step sequence we use to deliver every project — from the first meeting to final handover.
@@ -356,7 +356,7 @@ function ServicesPage() {
             <ol className="mt-10 grid gap-4 md:grid-cols-2">
               {PROCESS_STEPS.map((step, i) => (
                 <li key={i} className="flex gap-4 border border-[var(--hairline)] bg-white p-5">
-                  <span className="shrink-0 font-display text-[24px] font-bold text-[var(--red,#c4302b)]">
+                  <span className="shrink-0 font-display text-[24px] font-bold text-[var(--red)]">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="text-[15px] leading-[1.6]">{step}</span>
@@ -390,7 +390,7 @@ function ServicesPage() {
               Send us the brief — location, area, target start date. We reply with a quote in two working days.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="/estimate" className="inline-flex items-center gap-2 bg-white px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink)] hover:bg-[var(--red,#c4302b)] hover:text-white">
+              <a href="/estimate" className="inline-flex items-center gap-2 bg-white px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink)] hover:bg-[var(--red)] hover:text-white">
                 Get a quote in 2 days →
               </a>
               <Link to="/corporate" className="inline-flex items-center gap-2 border border-white px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-white hover:bg-white hover:text-[var(--ink)]">
@@ -414,7 +414,7 @@ function DesignCard({ image, title, items }: { image: string; title: string; ite
         <ul className="mt-4 space-y-2">
           {items.map((it) => (
             <li key={it} className="flex gap-2 text-[14px] leading-[1.6] text-[var(--ink-soft)]">
-              <span aria-hidden className="mt-[7px] block h-1 w-1 shrink-0 rounded-full bg-[var(--red,#c4302b)]" />
+              <span aria-hidden className="mt-[7px] block h-1 w-1 shrink-0 rounded-none bg-[var(--red)]" />
               {it}
             </li>
           ))}

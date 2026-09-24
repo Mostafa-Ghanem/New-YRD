@@ -77,7 +77,7 @@ export function SiteHeader({
   return (
     <>
       <header
-        className={`sticky top-0 z-40 flex h-[64px] items-center justify-between border-b bg-[var(--paper)]/95 px-4 backdrop-blur transition-colors sm:h-[72px] sm:px-6 md:h-[80px] md:px-10 lg:h-[88px] lg:px-20 ${
+        className={`sticky top-0 z-40 flex h-[64px] items-center justify-between border-b bg-[var(--paper)] px-4 transition-colors sm:h-[72px] sm:px-6 md:h-[80px] md:px-10 lg:h-[88px] lg:px-20 ${
           scrolled ? "border-[var(--hairline)]" : "border-transparent"
         }`}
       >
@@ -131,7 +131,7 @@ export function SiteHeader({
                   {openDropdown === item.label && (
                     <div
                       role="menu"
-                      className="absolute left-0 top-full min-w-[220px] border border-[var(--hairline)] bg-[var(--paper)] py-2 shadow-lg"
+                      className="absolute left-0 top-full min-w-[220px] border border-[var(--hairline)] bg-[var(--paper)] py-2"
                     >
                       {item.children.map((child) => {
                         const childActive = child.label === activeLabel;
