@@ -195,7 +195,7 @@ function SplitHero() {
             </div>
             <h1
               id="contact-h1"
-              className="font-display text-[44px] font-extrabold uppercase leading-[0.9] tracking-[-0.035em] text-[var(--ink)] sm:text-[64px] lg:text-[80px]"
+              className="font-display text-[44px] font-extrabold leading-[0.9] tracking-[-0.035em] text-[var(--ink)] sm:text-[64px] lg:text-[80px]"
             >
               Ready to<br />
               build <span className="text-[var(--red)]">better?</span>
@@ -316,7 +316,7 @@ function SplitHero() {
         <div className="relative overflow-hidden bg-[var(--ink)] p-7 sm:p-10 lg:col-span-7 lg:p-14">
           <form onSubmit={onSubmit} className="relative z-10 space-y-9">
             <div className="space-y-2">
-              <h2 className="font-display text-[24px] font-bold uppercase tracking-tight text-[var(--paper)] sm:text-[30px]">
+              <h2 className="font-display text-[24px] font-bold tracking-tight text-[var(--paper)] sm:text-[30px]">
                 Request a proposal
               </h2>
               <p className="font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-white/40">

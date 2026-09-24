@@ -62,7 +62,7 @@
   --meta: #8a8a8a;
   --red: #c1272d;
   --red-menu: #cd4a45;
-  --hairline: #111111;
+  --hairline: #d9d9d9;
 
   /* Shadcn base bound to YRD palette */
   --background: var(--paper);
@@ -81,7 +81,7 @@
   --accent-foreground: var(--paper);
   --destructive: var(--red);
   --destructive-foreground: var(--paper);
-  --border: var(--ink);
+  --border: var(--hairline);
   --input: var(--ink);
   --ring: var(--ink);
 }
